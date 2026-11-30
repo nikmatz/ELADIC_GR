@@ -48,6 +48,28 @@
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{ignoreHtmlClass:'tex2jax_ignore'}};</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<style>
+ details.eco{background:#fff;border:1px solid #d9e3ea;border-left:5px solid var(--blue,#1a5276);border-radius:6px;padding:10px 16px;margin:0 0 22px;}
+ details.eco>summary{cursor:pointer;font-weight:700;color:var(--blue,#1a5276);font-size:.95rem;}
+ .eco-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 6px;}
+ @media(max-width:820px){.eco-grid{grid-template-columns:1fr 1fr}} @media(max-width:480px){.eco-grid{grid-template-columns:1fr}}
+ .eco-card{border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;font-size:.84rem;background:#fafbfc;}
+ .eco-card h5{font-size:.9rem;margin:0 0 4px;} .eco-card .q{font-style:italic;color:#555;margin-bottom:4px;}
+ .eco-card a{font-size:.82rem;} .eco-card.here{border:2px solid var(--blue,#1a5276);background:#f2f7fb;}
+ .eco-card .here-lbl{font-size:.75rem;font-weight:700;color:var(--blue,#1a5276);}
+ .eco-flow{font-size:.86rem;margin:6px 0 0;}
+</style>
+<style>
+ .toc ol li a.active{font-weight:700;color:var(--green,var(--teal,#0e6655));}
+ .toc ol li a.active::before{content:"▶ ";font-size:.7em;}
+ .toc .all{display:inline-block;margin-top:8px;font-size:.85rem;color:var(--blue);cursor:pointer;text-decoration:underline;background:none;border:0;padding:0;}
+ .container > section.hidden{display:none;}
+ .secnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:12px;border-top:1px solid #ddd;}
+ .secnav a{background:var(--blue);color:#fff;text-decoration:none;padding:7px 14px;border-radius:5px;font-size:.86rem;}
+ .secnav a.dis{visibility:hidden;}
+ .secnav .mid{background:#eee;color:var(--blue);}
+ @media print{.container > section.hidden{display:block!important;} .secnav,.toc .all{display:none;}}
+</style>
 </head>
 <body>
 <header><h1>Οδηγός Maxima CAS</h1><p>«Στοιχεία Γραμμικής Άλγεβρας, Διαφορικού &amp; Ολοκληρωτικού Λογισμού» · Ν. Ματζάκος</p></header>
@@ -59,9 +81,11 @@
 <li>Να υπολογίζετε παραγώγους, ολοκληρώματα, όρια και σειρές συμβολικά.</li>
 <li>Να λύνετε διαφορικές εξισώσεις και να οπτικοποιείτε αποτελέσματα.</li>
 </ul></div>
+<details class="eco"><summary>🧭 Τα εργαλεία του βιβλίου: πώς δένουν μεταξύ τους</summary><p class="eco-flow">Το ψηφιακό υλικό του βιβλίου στηρίζεται σε τέσσερα ελεύθερα εργαλεία. Καθένα απαντά σε διαφορετικό ερώτημα:</p><div class="eco-grid"><div class="eco-card"><h5>💬 Μεγάλα Γλωσσικά Μοντέλα</h5><div class="q">«Γιατί ισχύει;»</div>Εξήγηση μιας απόδειξης ή ενός ιστορικού προσώπου σε φυσική γλώσσα, μέσα από τα QR <em>Απόδειξη</em> και <em>Ιστορικό</em>. Χρήσιμη, αλλά χωρίς εγγύηση ορθότητας.<div><a href="../../prompts/ch00/proof-dynameis-i.html">Δείτε ένα παράδειγμα →</a></div></div><div class="eco-card here"><h5>⚙️ Maxima</h5><div class="q">«Ποιο είναι το ακριβές αποτέλεσμα;»</div>Συμβολικός υπολογισμός: παραγοντοποιήσεις, ορίζουσες, παράγωγοι, ολοκληρώματα, ΔΕ σε κλειστή μορφή. Ελεύθερο λογισμικό.<div class="here-lbl">● Είστε εδώ</div></div><div class="eco-card"><h5>🐍 Python</h5><div class="q">«Πόσο κάνει αριθμητικά και πώς φαίνεται;»</div>Αριθμητικός υπολογισμός, μεγάλοι πίνακες, γραφήματα. Οι δραστηριότητες του βιβλίου τρέχουν και απευθείας στον browser.<div><a href="../python/">Οδηγός Python →</a></div></div><div class="eco-card"><h5>✓ Lean</h5><div class="q">«Είναι σίγουρα σωστό;»</div>Απόδειξη ελεγμένη βήμα προς βήμα από υπολογιστή, δίπλα στην εξήγηση του Μεγάλου Γλωσσικού Μοντέλου.<div><a href="../lean/">Οδηγός Lean →</a></div></div></div><p class="eco-flow">Ένας τρόπος να τα συνδυάσετε: <strong>κατανοώ</strong> (βιβλίο, Μεγάλα Γλωσσικά Μοντέλα) → <strong>υπολογίζω ακριβώς</strong> (Maxima) → <strong>υπολογίζω αριθμητικά και οπτικοποιώ</strong> (Python) → <strong>ελέγχω</strong> (Lean).</p></details>
+
 <nav class="toc"><strong>Περιεχόμενα</strong><ol>
 <li><a href="#s0">Εισαγωγή: Τι είναι το Maxima;</a></li>
-<li><a href="#s1">Εισαγωγή στο Maxima</a></li>
+<li><a href="#s1">Εγκατάσταση και Βασική Σύνταξη</a></li>
 <li><a href="#s2">Βασικές Αλγεβρικές Πράξεις</a></li>
 <li><a href="#s3">Γραμμική Άλγεβρα</a></li>
 <li><a href="#s4">Απειροστικός Λογισμός — Παράγωγος</a></li>
@@ -73,7 +97,7 @@
 <li><a href="#s10">Γραφήματα</a></li>
 <li><a href="#s11">Αριθμητικές Μέθοδοι</a></li>
 <li><a href="#s12">Συχνά Λάθη και Αντιμετώπιση</a></li>
-</ol></nav>
+</ol><button class="all" id="showall" type="button">Εμφάνιση όλων των ενοτήτων σε μία σελίδα</button></nav>
 <section id="s0"><h2>Εισαγωγή: Τι είναι το Maxima;</h2><p>Το <strong>Maxima</strong> είναι ένα <em>Σύστημα Αλγεβρικής Επεξεργασίας</em>
 (<span class="en">Computer Algebra System, CAS</span>): ένα λογισμικό που εκτελεί μαθηματικές
 πράξεις <em>συμβολικά</em>, δηλαδή ακριβώς όπως ο άνθρωπος με χαρτί και μολύβι,
@@ -98,7 +122,7 @@
 πιο ολοκληρωμένες ελεύθερες εναλλακτικές λύσεις έναντι εμπορικών
 συστημάτων όπως το Mathematica ή το Maple.</p>
 <p>Για βαθύτερη μελέτη και εκτενή παρουσίαση των εντολών του Maxima
-βλ. .</p>
+βλ. το ελεύθερα διαθέσιμο βιβλίο <a href="https://doi.org/10.57713/kallipos-257" target="_blank" rel="noopener">Ματζάκος, Ν. (2024). <em>Μαθηματικό Λογισμικό: Maxima και Octave</em>. Κάλλιπος, Ανοικτές Ακαδημαϊκές Εκδόσεις</a>, καθώς και την τεκμηρίωση του <a href="https://maxima.sourceforge.io" target="_blank" rel="noopener">Maxima</a> και του <a href="https://wxmaxima-developers.github.io/wxmaxima/" target="_blank" rel="noopener">wxMaxima</a>.</p>
 <div class="tip"><h4>💡 Maxima vs Python/NumPy — Πότε να χρησιμοποιώ τι;</h4><ul>
 <li>Χρήση <strong>Maxima</strong> όταν: θέλεις ακριβή αναλυτική απάντηση,
  πρέπει να επαληθεύσεις θεωρητικό αποτέλεσμα, δουλεύεις με ορίσματα
@@ -108,10 +132,8 @@
  η συνάρτηση δεν έχει κλειστή μορφή.</li>
 <li>Ιδανικά: χρησιμοποιείς και τα δύο συμπληρωματικά!</li>
 </ul></div></section>
-<section id="s1"><h2>Εισαγωγή στο Maxima</h2><p>Το <strong>Maxima</strong> είναι ελεύθερο σύστημα αλγεβρικής επεξεργασίας (CAS — <em>Computer Algebra System</em>),
-διαθέσιμο για Windows, macOS και Linux. Αναπτύχθηκε από το MIT ως «Macsyma» τη δεκαετία του 1960 και
-σήμερα διατίθεται ως ανοιχτό λογισμικό. Το γραφικό του περιβάλλον, <strong>wxMaxima</strong>, προσφέρει
-φιλικό interface με αποτελέσματα σε μαθηματική σημειογραφία.</p>
+<section id="s1"><h2>Εγκατάσταση και Βασική Σύνταξη</h2><p>Το γραφικό περιβάλλον <strong>wxMaxima</strong> δίνει τα αποτελέσματα σε μαθηματική σημειογραφία και διατίθεται δωρεάν για Windows, macOS και Linux.</p>
+<div class="tip"><h4>💡 Οι δραστηριότητες του βιβλίου</h4><p>Οι δραστηριότητες Maxima κάθε κεφαλαίου (κουμπί <em>Κώδικας</em> στην <a href="../../index.html">αρχική σελίδα</a>) δίνονται ως αρχεία <code>.mac</code> και <code>.wxmx</code>, έτοιμα να ανοίξουν στο wxMaxima.</p></div>
 <h3>Εγκατάσταση</h3>
 <ol>
 <li>Μεταβείτε στο <a href="https://wxmaxima-developers.github.io/wxmaxima/" target="_blank">https://wxmaxima-developers.github.io/wxmaxima/</a></li>
@@ -569,11 +591,49 @@ print(&quot;Σφάλμα στο t=0.5:&quot;,
 Η επίσημη τεκμηρίωση περιέχει πλήρες
 εγχειρίδιο στα αγγλικά.</p></div></section>
 </div>
-<footer class="tex2jax_ignore"><small>Συνοδευτικό ψηφιακό υλικό του βιβλίου: Ματζάκος, Ν.&nbsp;Μ. (2026). <em>Στοιχεία Γραμμικής Άλγεβρας, Διαφορικού &amp; Ολοκληρωτικού Λογισμού</em>. NewTech Publications.</small><br><a href="https://nikmatz.github.io/ELADIC_GR/" style="color:#aaa">ELADIC_GR</a></footer>
+<footer class="tex2jax_ignore"><small>Συνοδευτικό ψηφιακό υλικό του βιβλίου: Ματζάκος, Ν. (2026). <em><a href="https://newtech-pub.com/%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%B1/%CE%BC%CE%B1%CE%B8%CE%B7%CE%BC%CE%B1%CF%84%CE%B9%CE%BA%CE%AC-%CF%86%CF%85%CF%83%CE%B9%CE%BA%CE%AD%CF%82-%CE%B5%CF%80%CE%B9%CF%83%CF%84%CE%AE%CE%BC%CE%B5%CF%82/%CE%BC%CE%B1%CE%B8%CE%B7%CE%BC%CE%B1%CF%84%CE%B9%CE%BA%CE%AC/%CF%83%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1-%CE%B3%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82-%CE%AC%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82-%CE%B4%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9/" target="_blank" rel="noopener" style="color:inherit">Στοιχεία Γραμμικής Άλγεβρας, Διαφορικού &amp; Ολοκληρωτικού Λογισμού</a></em>. NewTech Publications.<br><span class="booklinks">📖 <a href="https://newtech-pub.com/%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%B1/%CE%BC%CE%B1%CE%B8%CE%B7%CE%BC%CE%B1%CF%84%CE%B9%CE%BA%CE%AC-%CF%86%CF%85%CF%83%CE%B9%CE%BA%CE%AD%CF%82-%CE%B5%CF%80%CE%B9%CF%83%CF%84%CE%AE%CE%BC%CE%B5%CF%82/%CE%BC%CE%B1%CE%B8%CE%B7%CE%BC%CE%B1%CF%84%CE%B9%CE%BA%CE%AC/%CF%83%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1-%CE%B3%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82-%CE%AC%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82-%CE%B4%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Το βιβλίο στις Εκδόσεις NewTech</a> &nbsp;·&nbsp; <a href="https://sites.google.com/site/nikmatz/books" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Τα βιβλία του συγγραφέα</a></span></small><br><a href="https://nikmatz.github.io/ELADIC_GR/" style="color:#aaa">ELADIC_GR</a></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 
 <script>
 function cp(btn){const code=btn.closest('.code-card').querySelector('code').innerText;
  navigator.clipboard.writeText(code).then(()=>{btn.textContent='✓ Αντιγράφηκε';setTimeout(()=>btn.textContent='📋 Αντιγραφή',1500);});}
+</script>
+<script>
+(function(){
+  const secs=[...document.querySelectorAll('.container > section[id]')];
+  const links=[...document.querySelectorAll('.toc ol a')];
+  let all=false;
+  secs.forEach((sec,i)=>{
+    const nav=document.createElement('div'); nav.className='secnav';
+    const prev=secs[i-1], next=secs[i+1];
+    const t=x=>x.querySelector('h2').textContent;
+    nav.innerHTML=(prev?'<a href="#'+prev.id+'">‹ '+t(prev)+'</a>':'<a class="dis">‹</a>')
+      +'<a class="mid" href="#top-toc">Περιεχόμενα</a>'
+      +(next?'<a href="#'+next.id+'">'+t(next)+' ›</a>':'<a class="dis">›</a>');
+    sec.appendChild(nav);
+  });
+  document.querySelector('.toc').id='top-toc';
+  function show(id, scroll){
+    let sec=document.getElementById(id), target=sec;
+    if(sec && !secs.includes(sec)) sec=sec.closest('section[id]');   // υποενότητα, π.χ. s10b
+    if(!sec || !secs.includes(sec)) sec=secs[0];
+    all=false;
+    secs.forEach(x=>x.classList.toggle('hidden', x!==sec));
+    links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+sec.id));
+    if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([sec]).catch(()=>{});
+    if(scroll) (target && target!==sec ? target : document.getElementById('top-toc')).scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function route(scroll){
+    const h=location.hash.slice(1);
+    if(h==='top-toc') { document.getElementById('top-toc').scrollIntoView({behavior:'smooth'}); return; }
+    show(h, scroll);
+  }
+  document.getElementById('showall').addEventListener('click',()=>{
+    all=true; secs.forEach(x=>x.classList.remove('hidden')); links.forEach(a=>a.classList.remove('active'));
+    if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().catch(()=>{});
+  });
+  window.addEventListener('hashchange',()=>{ if(!all || location.hash==='#top-toc') route(true); });
+  route(!!location.hash);
+})();
 </script>
 </body></html>
