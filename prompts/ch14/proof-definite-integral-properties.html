@@ -98,7 +98,7 @@ ul.mlist{padding-left:20px;margin:8px 0}ul.mlist li{margin:6px 0;font-size:14.5p
 
 <section id="lean" role="tabpanel" aria-labelledby="tab-lean" hidden>
 <div class="seal"><span class="ck" aria-hidden="true">✓</span><div><b>Ελέγχθηκε από υπολογιστή.</b> Οι ιδιότητες αποδείχθηκαν στον Lean 4, με βάση θεωρήματα της Mathlib, χωρίς κανένα σφάλμα.<br><small>Lean v4.37.0-rc1 με Mathlib · live.lean-lang.org · 22/11/2026</small></div></div>
-<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. </p>
+<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. <a href="../../appendices/lean/">Πώς διαβάζω μια απόδειξη σε Lean;</a></p>
 <h2>1. Τι αποδεικνύεται: η διατύπωση στο βιβλίο και στον Lean</h2>
 <ul class="pairs"><li><div class="bk">$\int_a^b f=-\int_b^a f$</div><pre class="ln"><span class="kw">theorem</span> reverse_limits (f : ℝ → ℝ) (a b : ℝ) : ∫ x <span class="kw">in</span> a..b, f x = -∫ x <span class="kw">in</span> b..a, f x</pre></li><li><div class="bk">$\int_a^a f=0$</div><pre class="ln"><span class="kw">theorem</span> equal_limits (f : ℝ → ℝ) (a : ℝ) : ∫ x <span class="kw">in</span> a..a, f x = 0</pre></li><li><div class="bk">$\int_a^b (Af+Bg)$<wbr>${}=A\int_a^b f+B\int_a^b g$</div><pre class="ln"><span class="kw">theorem</span> linear_add (f g : ℝ → ℝ) (A B a b : ℝ) (hf : IntervalIntegrable f volume a b)
     (hg : IntervalIntegrable g volume a b) :

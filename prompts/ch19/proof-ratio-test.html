@@ -98,7 +98,7 @@ ul.mlist{padding-left:20px;margin:8px 0}ul.mlist li{margin:6px 0;font-size:14.5p
 
 <section id="lean" role="tabpanel" aria-labelledby="tab-lean" hidden>
 <div class="seal"><span class="ck" aria-hidden="true">✓</span><div><b>Ελέγχθηκε από υπολογιστή.</b> Οι διατυπώσεις αποδείχθηκαν στον Lean 4, με βάση θεωρήματα της Mathlib, χωρίς κανένα σφάλμα.<br><small>Lean v4.37.0-rc1 με Mathlib · live.lean-lang.org · 23/11/2026</small></div></div>
-<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. </p>
+<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. <a href="../../appendices/lean/">Πώς διαβάζω μια απόδειξη σε Lean;</a></p>
 <h2>1. Τι αποδεικνύεται: η διατύπωση στο βιβλίο και στον Lean</h2>
 <ul class="pairs"><li><div class="bk">$L\lt 1$: η σειρά συγκλίνει απολύτως</div><pre class="ln"><span class="kw">theorem</span> ratio_converges (a : ℕ → ℝ) (L : ℝ) (hL : L &lt; 1) (ha : ∀ᶠ n <span class="kw">in</span> atTop, a n ≠ 0)
     (h : Tendsto (<span class="kw">fun</span> n =&gt; |a (n + 1) / a n|) atTop (𝓝 L)) : Summable a</pre></li><li><div class="bk">Με $\limsup$ στη θέση του ορίου: αν $|a_{n+1}|\le r\,|a_n|$ για μεγάλα $n$, με $r\lt 1$, η σειρά συγκλίνει απολύτως</div><pre class="ln"><span class="kw">theorem</span> ratio_converges_le (a : ℕ → ℝ) (r : ℝ) (hr : r &lt; 1)

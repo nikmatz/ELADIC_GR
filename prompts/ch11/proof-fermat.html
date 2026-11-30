@@ -98,7 +98,7 @@ ul.mlist{padding-left:20px;margin:8px 0}ul.mlist li{margin:6px 0;font-size:14.5p
 
 <section id="lean" role="tabpanel" aria-labelledby="tab-lean" hidden>
 <div class="seal"><span class="ck" aria-hidden="true">✓</span><div><b>Ελέγχθηκε από υπολογιστή.</b> Το θεώρημα και το αντιπαράδειγμα αποδείχθηκαν στον Lean 4 χωρίς κανένα σφάλμα.<br><small>Lean v4.37.0-rc1 με Mathlib · live.lean-lang.org · 22/11/2026</small></div></div>
-<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. </p>
+<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. <a href="../../appendices/lean/">Πώς διαβάζω μια απόδειξη σε Lean;</a></p>
 <h2>1. Τι αποδεικνύεται: η διατύπωση στο βιβλίο και στον Lean</h2>
 <ul class="pairs"><li><div class="bk">Αν η $f$ έχει τοπικό ελάχιστο σε εσωτερικό σημείο $x_0$ και είναι παραγωγίσιμη εκεί, τότε $f'(x_0)=0$</div><pre class="ln"><span class="kw">theorem</span> fermat_min (f : ℝ → ℝ) (x₀ f&#x27; : ℝ) (hmin : IsLocalMin f x₀) (hf : HasDerivAt f f&#x27; x₀) :
     f&#x27; = 0</pre></li><li><div class="bk">Το ίδιο για τοπικό μέγιστο</div><pre class="ln"><span class="kw">theorem</span> fermat_max (f : ℝ → ℝ) (x₀ f&#x27; : ℝ) (hmax : IsLocalMax f x₀) (hf : HasDerivAt f f&#x27; x₀) :

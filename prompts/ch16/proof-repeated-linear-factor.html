@@ -98,7 +98,7 @@ ul.mlist{padding-left:20px;margin:8px 0}ul.mlist li{margin:6px 0;font-size:14.5p
 
 <section id="lean" role="tabpanel" aria-labelledby="tab-lean" hidden>
 <div class="seal"><span class="ck" aria-hidden="true">✓</span><div><b>Ελέγχθηκε από υπολογιστή.</b> Οι τύποι και η εφαρμογή τους αποδείχθηκαν στον Lean 4 χωρίς κανένα σφάλμα.<br><small>Lean v4.37.0-rc1 με Mathlib · live.lean-lang.org · 22/11/2026</small></div></div>
-<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. </p>
+<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. <a href="../../appendices/lean/">Πώς διαβάζω μια απόδειξη σε Lean;</a></p>
 <h2>1. Τι αποδεικνύεται: η διατύπωση στο βιβλίο και στον Lean</h2>
 <ul class="pairs"><li><div class="bk">$\int\dfrac{A}{x-a}\,dx=A\ln|x-a|+C$</div><pre class="ln"><span class="kw">theorem</span> int_first (A a x : ℝ) (hx : x ≠ a) :
     HasDerivAt (<span class="kw">fun</span> x =&gt; A * Real.log |x - a|) (A / (x - a)) x</pre></li><li><div class="bk">$\int\dfrac{A}{(x-a)^j}\,dx$<wbr>${}=-\dfrac{A}{(j-1)(x-a)^{j-1}}+C$ για $j\ge 2$, γραμμένο με $j=m+2$</div><pre class="ln"><span class="kw">theorem</span> int_power (A a x : ℝ) (m : ℕ) (hx : x ≠ a) :

@@ -98,7 +98,7 @@ ul.mlist{padding-left:20px;margin:8px 0}ul.mlist li{margin:6px 0;font-size:14.5p
 
 <section id="lean" role="tabpanel" aria-labelledby="tab-lean" hidden>
 <div class="seal"><span class="ck" aria-hidden="true">✓</span><div><b>Ελέγχθηκε από υπολογιστή.</b> Το θεώρημα αποδείχθηκε στον Lean 4 χωρίς κανένα σφάλμα, με τον ορισμό του βιβλίου και με το όριο της Mathlib.<br><small>Lean v4.37.0-rc1 με Mathlib · live.lean-lang.org · 22/11/2026</small></div></div>
-<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. </p>
+<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. <a href="../../appendices/lean/">Πώς διαβάζω μια απόδειξη σε Lean;</a></p>
 <h2>1. Τι αποδεικνύεται: η διατύπωση στο βιβλίο και στον Lean</h2>
 <ul class="pairs"><li><div class="bk">Αν $\lim_{x\to x_0}g(x)=\ell$ και η $f$ είναι συνεχής στο $\ell$, τότε $\lim_{x\to x_0}f(g(x))=f(\ell)$</div><pre class="ln"><span class="kw">theorem</span> lim_comp (f g : ℝ → ℝ) (x₀ ℓ : ℝ) (hg : HasLim g x₀ ℓ) (hf : ContAt f ℓ) :
     HasLim (f ∘ g) x₀ (f ℓ)</pre></li><li><div class="bk">Το ίδιο θεώρημα με το όριο και τη συνέχεια της Mathlib</div><pre class="ln"><span class="kw">theorem</span> lim_comp_mathlib (f g : ℝ → ℝ) (x₀ ℓ : ℝ) (hg : Tendsto g (𝓝[≠] x₀) (𝓝 ℓ))

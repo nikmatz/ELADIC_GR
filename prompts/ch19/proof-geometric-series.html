@@ -98,7 +98,7 @@ ul.mlist{padding-left:20px;margin:8px 0}ul.mlist li{margin:6px 0;font-size:14.5p
 
 <section id="lean" role="tabpanel" aria-labelledby="tab-lean" hidden>
 <div class="seal"><span class="ck" aria-hidden="true">✓</span><div><b>Ελέγχθηκε από υπολογιστή.</b> Ο τύπος των μερικών αθροισμάτων, το άθροισμα, η απόκλιση και το παράδειγμα αποδείχθηκαν στον Lean 4 χωρίς κανένα σφάλμα.<br><small>Lean v4.37.0-rc1 με Mathlib · live.lean-lang.org · 23/11/2026</small></div></div>
-<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. </p>
+<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. <a href="../../appendices/lean/">Πώς διαβάζω μια απόδειξη σε Lean;</a></p>
 <h2>1. Τι αποδεικνύεται: η διατύπωση στο βιβλίο και στον Lean</h2>
 <ul class="pairs"><li><div class="bk">Μερικά αθροίσματα: $\sum_{n=0}^{N}a\,r^n$<wbr>${}=a\,\dfrac{1-r^{N+1}}{1-r}$ για $r\neq 1$</div><pre class="ln"><span class="kw">theorem</span> partial_sum (a r : ℝ) (hr : r ≠ 1) (N : ℕ) :
     ∑ n ∈ Finset.range (N + 1), a * r ^ n = a * (1 - r ^ (N + 1)) / (1 - r)</pre></li><li><div class="bk">Για $|r|\lt 1$: $\sum_{n=0}^{\infty}a\,r^n$<wbr>${}=\dfrac{a}{1-r}$</div><pre class="ln"><span class="kw">theorem</span> geometric_sum (a r : ℝ) (hr : |r| &lt; 1) :
