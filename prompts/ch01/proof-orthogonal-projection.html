@@ -98,7 +98,7 @@ ul.mlist{padding-left:20px;margin:8px 0}ul.mlist li{margin:6px 0;font-size:14.5p
 
 <section id="lean" role="tabpanel" aria-labelledby="tab-lean" hidden>
 <div class="seal"><span class="ck" aria-hidden="true">✓</span><div><b>Ελέγχθηκε από υπολογιστή.</b> Οι διατυπώσεις αποδείχθηκαν στον Lean 4, με βάση θεωρήματα της Mathlib, χωρίς κανένα σφάλμα.<br><small>Lean v4.37.0-rc1 με Mathlib · live.lean-lang.org · 22/11/2026</small></div></div>
-<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. </p>
+<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. <a href="../../appendices/lean/">Πώς διαβάζω μια απόδειξη σε Lean;</a></p>
 <h2>1. Τι αποδεικνύεται: η διατύπωση στο βιβλίο και στον Lean</h2>
 <ul class="pairs"><li><div class="bk">Η προβολή $\mathbf{p}$<wbr>${}=\mathrm{proj}_W(\mathbf{u})$ ανήκει στο $W$ και $\mathbf{e}$<wbr>${}=\mathbf{u}-\mathbf{p}\in W^{\perp}$</div><pre class="ln"><span class="kw">theorem</span> decomposition (W : Submodule ℝ (EuclideanSpace ℝ (Fin n))) (u : EuclideanSpace ℝ (Fin n)) :
     W.starProjection u ∈ W ∧ u - W.starProjection u ∈ Wᗮ</pre></li><li><div class="bk">Μοναδικότητα: αν $\mathbf{u}=\mathbf{p}+\mathbf{e}$ με $\mathbf{p}\in W$ και $\mathbf{e}\in W^{\perp}$, τότε $\mathbf{p}$<wbr>${}=\mathrm{proj}_W(\mathbf{u})$</div><pre class="ln"><span class="kw">theorem</span> unique (W : Submodule ℝ (EuclideanSpace ℝ (Fin n))) (u p e : EuclideanSpace ℝ (Fin n))

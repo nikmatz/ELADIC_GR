@@ -98,7 +98,7 @@ ul.mlist{padding-left:20px;margin:8px 0}ul.mlist li{margin:6px 0;font-size:14.5p
 
 <section id="lean" role="tabpanel" aria-labelledby="tab-lean" hidden>
 <div class="seal"><span class="ck" aria-hidden="true">✓</span><div><b>Ελέγχθηκε από υπολογιστή.</b> Οι διατυπώσεις αποδείχθηκαν στον Lean 4, με βάση θεωρήματα της Mathlib, χωρίς κανένα σφάλμα.<br><small>Lean v4.37.0-rc1 με Mathlib · live.lean-lang.org · 22/11/2026</small></div></div>
-<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. </p>
+<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. <a href="../../appendices/lean/">Πώς διαβάζω μια απόδειξη σε Lean;</a></p>
 <h2>1. Τι αποδεικνύεται: η διατύπωση στο βιβλίο και στον Lean</h2>
 <ul class="pairs"><li><div class="bk">Όλες οι βάσεις του χώρου έχουν το ίδιο πλήθος στοιχείων</div><pre class="ln"><span class="kw">theorem</span> same_card {ι κ : Type*} [Fintype ι] [Fintype κ] (b₁ : Basis ι ℝ V) (b₂ : Basis κ ℝ V) :
     Fintype.card ι = Fintype.card κ</pre></li><li><div class="bk">Το πλήθος αυτό είναι η διάσταση του χώρου</div><pre class="ln"><span class="kw">theorem</span> card_eq_dim {ι : Type*} [Fintype ι] (b : Basis ι ℝ V) :

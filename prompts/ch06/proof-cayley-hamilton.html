@@ -98,7 +98,7 @@ ul.mlist{padding-left:20px;margin:8px 0}ul.mlist li{margin:6px 0;font-size:14.5p
 
 <section id="lean" role="tabpanel" aria-labelledby="tab-lean" hidden>
 <div class="seal"><span class="ck" aria-hidden="true">✓</span><div><b>Ελέγχθηκε από υπολογιστή.</b> Οι διατυπώσεις αποδείχθηκαν στον Lean 4, με βάση θεωρήματα της Mathlib, χωρίς κανένα σφάλμα.<br><small>Lean v4.37.0-rc1 με Mathlib · live.lean-lang.org · 22/11/2026</small></div></div>
-<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. </p>
+<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. <a href="../../appendices/lean/">Πώς διαβάζω μια απόδειξη σε Lean;</a></p>
 <h2>1. Τι αποδεικνύεται: η διατύπωση στο βιβλίο και στον Lean</h2>
 <ul class="pairs"><li><div class="bk">Κάθε τετραγωνικός $A$ ικανοποιεί το χαρακτηριστικό του πολυώνυμο: $p(A)=O$</div><pre class="ln"><span class="kw">theorem</span> cayley_hamilton (A : Matrix (Fin n) (Fin n) ℝ) : aeval A A.charpoly = 0</pre></li><li><div class="bk">Με το πολυώνυμο του βιβλίου, $p(\lambda)$<wbr>${}=\det(A-\lambda I)$<wbr>${}=(-1)^n\det(\lambda I-A)$, πάλι $p(A)=O$</div><pre class="ln"><span class="kw">theorem</span> book_version (A : Matrix (Fin n) (Fin n) ℝ) :
     aeval A ((-1 : ℝ[X]) ^ n * A.charpoly) = 0</pre></li><li><div class="bk">Για $2\times 2$ πίνακα: $A^{2}-\operatorname{tr}(A)\,A+\det(A)\,I$<wbr>${}=O$</div><pre class="ln"><span class="kw">theorem</span> two_by_two (A : Matrix (Fin 2) (Fin 2) ℝ) :

@@ -98,7 +98,7 @@ ul.mlist{padding-left:20px;margin:8px 0}ul.mlist li{margin:6px 0;font-size:14.5p
 
 <section id="lean" role="tabpanel" aria-labelledby="tab-lean" hidden>
 <div class="seal"><span class="ck" aria-hidden="true">✓</span><div><b>Ελέγχθηκε από υπολογιστή.</b> Και οι τρεις ιδιότητες αποδείχθηκαν στον Lean 4 χωρίς κανένα σφάλμα.<br><small>Lean v4.37.0-rc1 με Mathlib · live.lean-lang.org · 22/11/2026</small></div></div>
-<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. </p>
+<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. <a href="../../appendices/lean/">Πώς διαβάζω μια απόδειξη σε Lean;</a></p>
 <h2>1. Τι αποδεικνύεται: η διατύπωση στο βιβλίο και στον Lean</h2>
 <ul class="pairs"><li><div class="bk">$T(\mathbf{0})=\mathbf{0}$</div><pre class="ln"><span class="kw">theorem</span> image_zero (T : V →ₗ[ℝ] W) : T 0 = 0</pre></li><li><div class="bk">$T(-\mathbf{u})=-T(\mathbf{u})$</div><pre class="ln"><span class="kw">theorem</span> image_neg (T : V →ₗ[ℝ] W) (u : V) : T (-u) = -T u</pre></li><li><div class="bk">$T(c_1\mathbf{u}_1+\dots+c_k\mathbf{u}_k)$<wbr>${}=c_1T(\mathbf{u}_1)+\dots+c_kT(\mathbf{u}_k)$</div><pre class="ln"><span class="kw">theorem</span> image_lincomb (T : V →ₗ[ℝ] W) (k : ℕ) (c : Fin k → ℝ) (u : Fin k → V) :
     T (∑ i, c i • u i) = ∑ i, c i • T (u i)</pre></li></ul>

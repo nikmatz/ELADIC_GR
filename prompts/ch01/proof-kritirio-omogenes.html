@@ -98,7 +98,7 @@ ul.mlist{padding-left:20px;margin:8px 0}ul.mlist li{margin:6px 0;font-size:14.5p
 
 <section id="lean" role="tabpanel" aria-labelledby="tab-lean" hidden>
 <div class="seal"><span class="ck" aria-hidden="true">✓</span><div><b>Ελέγχθηκε από υπολογιστή.</b> Το κριτήριο αποδείχθηκε στον Lean 4 χωρίς κανένα σφάλμα.<br><small>Lean v4.37.0-rc1 με Mathlib · live.lean-lang.org · 22/11/2026</small></div></div>
-<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. </p>
+<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. <a href="../../appendices/lean/">Πώς διαβάζω μια απόδειξη σε Lean;</a></p>
 <h2>1. Τι αποδεικνύεται: η διατύπωση στο βιβλίο και στον Lean</h2>
 <ul class="pairs"><li><div class="bk">Τα $v_1,\dots,v_k$ είναι γραμμικώς εξαρτημένα $\Leftrightarrow$ το σύστημα $x_1v_1+\dots+x_kv_k=0$ έχει μη μηδενική λύση</div><pre class="ln"><span class="kw">theorem</span> dependent_iff {k : ℕ} (v : Fin k → V) :
     ¬ LinearIndependent ℝ v ↔ ∃ x : Fin k → ℝ, x ≠ 0 ∧ ∑ i, x i • v i = 0</pre></li><li><div class="bk">Συνέπεια: αν κάποιο $v_i$ είναι μηδέν, τα διανύσματα είναι εξαρτημένα</div><pre class="ln"><span class="kw">theorem</span> dependent_of_zero {k : ℕ} (v : Fin k → V) (i : Fin k) (h : v i = 0) :

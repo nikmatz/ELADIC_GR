@@ -98,7 +98,7 @@ ul.mlist{padding-left:20px;margin:8px 0}ul.mlist li{margin:6px 0;font-size:14.5p
 
 <section id="lean" role="tabpanel" aria-labelledby="tab-lean" hidden>
 <div class="seal"><span class="ck" aria-hidden="true">✓</span><div><b>Ελέγχθηκε από υπολογιστή.</b> Οι διατυπώσεις αποδείχθηκαν στον Lean 4, με βάση θεωρήματα της Mathlib, χωρίς κανένα σφάλμα.<br><small>Lean v4.37.0-rc1 με Mathlib · live.lean-lang.org · 22/11/2026</small></div></div>
-<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. </p>
+<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. <a href="../../appendices/lean/">Πώς διαβάζω μια απόδειξη σε Lean;</a></p>
 <h2>1. Τι αποδεικνύεται: η διατύπωση στο βιβλίο και στον Lean</h2>
 <ul class="pairs"><li><div class="bk">(i) Ο $A$ έχει $n$ πραγματικές ιδιοτιμές $\lambda_1,\dots,\lambda_n$: το χαρακτηριστικό πολυώνυμο είναι $(t-\lambda_1)\cdots(t-\lambda_n)$</div><pre class="ln"><span class="kw">theorem</span> real_eigenvalues (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsHermitian) :
     A.charpoly = ∏ i, (Polynomial.X - Polynomial.C (hA.eigenvalues i))</pre></li><li><div class="bk">(ii) Υπάρχουν ιδιοδιανύσματα $\mathbf{q}_1,\dots,\mathbf{q}_n$ με $A\mathbf{q}_j$<wbr>${}=\lambda_j\mathbf{q}_j$</div><pre class="ln"><span class="kw">theorem</span> eigenvectors (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsHermitian) (j : Fin n) :

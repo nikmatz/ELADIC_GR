@@ -98,7 +98,7 @@ ul.mlist{padding-left:20px;margin:8px 0}ul.mlist li{margin:6px 0;font-size:14.5p
 
 <section id="lean" role="tabpanel" aria-labelledby="tab-lean" hidden>
 <div class="seal"><span class="ck" aria-hidden="true">✓</span><div><b>Ελέγχθηκε από υπολογιστή.</b> Οι διατυπώσεις αποδείχθηκαν στον Lean 4, με βάση θεωρήματα της Mathlib, χωρίς κανένα σφάλμα.<br><small>Lean v4.37.0-rc1 με Mathlib · live.lean-lang.org · 22/11/2026</small></div></div>
-<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. </p>
+<p class="note">Ο <b>Lean</b> είναι γλώσσα στην οποία γράφουμε μια απόδειξη τόσο αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει από τα προηγούμενα, ο έλεγχος αποτυγχάνει. <a href="../../appendices/lean/">Πώς διαβάζω μια απόδειξη σε Lean;</a></p>
 <h2>1. Τι αποδεικνύεται: η διατύπωση στο βιβλίο και στον Lean</h2>
 <ul class="pairs"><li><div class="bk">$\dim\mathcal{R}(A)$<wbr>${}=\dim\mathcal{C}(A)$<wbr>${}=r$: ο $A^{T}$ έχει τον ίδιο βαθμό με τον $A$</div><pre class="ln"><span class="kw">theorem</span> row_rank_eq_col_rank (A : Matrix (Fin m) (Fin n) ℝ) : Aᵀ.rank = A.rank</pre></li><li><div class="bk">$\operatorname{rank}(A)+\dim\mathcal{N}(A)$<wbr>${}=n$, άρα $\dim\mathcal{N}(A)=n-r$</div><pre class="ln"><span class="kw">theorem</span> rank_nullity (A : Matrix (Fin m) (Fin n) ℝ) :
     A.rank + finrank ℝ (LinearMap.ker A.mulVecLin) = n</pre></li><li><div class="bk">$\operatorname{rank}(A)+\dim\mathcal{N}(A^{T})$<wbr>${}=m$, άρα $\dim\mathcal{N}(A^{T})=m-r$</div><pre class="ln"><span class="kw">theorem</span> rank_nullity_transpose (A : Matrix (Fin m) (Fin n) ℝ) :

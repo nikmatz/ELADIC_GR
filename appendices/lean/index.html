@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Οδηγός Ανάγνωσης Αποδείξεων σε Lean · Στοιχεία ΓΑ &amp; ΔΟΛ</title>
+<style>
+ :root{--blue:#1a5276;--teal:#0e6655;--orange:#ca6f1e;--bg:#f5f5f0;--green:#17734a;}
+ *{box-sizing:border-box;margin:0;padding:0;}
+ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:#222;line-height:1.55;}
+ header{background:var(--blue);color:#fff;padding:18px 24px;}
+ header h1{font-size:1.3rem;} header p{font-size:.9rem;margin-top:4px;opacity:.85;}
+ .breadcrumb{font-size:.82rem;padding:10px 24px;background:#eee;border-bottom:1px solid #ddd;}
+ .breadcrumb a{color:var(--blue);text-decoration:none;}
+ .container{max-width:980px;margin:0 auto;padding:24px 16px;}
+ .goals{background:#fff;border-left:5px solid var(--orange);padding:14px 18px;margin-bottom:22px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+ .goals h2{font-size:1rem;color:var(--orange);margin-bottom:6px;}
+ .toc{background:#fff;border:1px solid #ddd;border-radius:6px;padding:14px 20px;margin-bottom:26px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+ .toc strong{color:var(--blue);} .toc ol{margin:8px 0 0 20px;font-size:.9rem;columns:2;}
+ .toc a{color:var(--blue);text-decoration:none;} .toc a:hover{text-decoration:underline;}
+ section{margin-bottom:34px;}
+ h2{color:var(--blue);font-size:1.25rem;border-bottom:2px solid var(--blue);padding-bottom:5px;margin-bottom:14px;}
+ h3{color:var(--teal);font-size:1.05rem;margin:18px 0 8px;}
+ h4{color:var(--blue);font-size:.98rem;margin-bottom:8px;}
+ p{margin:8px 0;font-size:.92rem;}
+ ul,ol{margin:8px 0 8px 26px;font-size:.92rem;} li{margin:3px 0;}
+ .en{font-style:italic;color:#555;}
+ code{background:#eef3f7;color:#10324a;padding:1px 5px;border-radius:3px;font-size:.86em;}
+ table.cheat{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:.86rem;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+ table.cheat th{background:var(--blue);color:#fff;text-align:left;padding:7px 10px;}
+ table.cheat td{padding:6px 10px;border-bottom:1px solid #eee;vertical-align:top;}
+ table.cheat tr:nth-child(even) td{background:#fafafa;}
+ table.cheat code{background:#f0f4f8;}
+ .example{background:#fff;border:1px solid #e3e3e3;border-left:4px solid var(--teal);border-radius:6px;padding:14px 18px;margin:18px 0;box-shadow:0 1px 5px rgba(0,0,0,.07);}
+ .example h4{color:var(--teal);}
+ .ekf{background:#f3f9f6;border-radius:4px;padding:8px 12px;font-size:.9rem;}
+ .tip{background:#fffde7;border:1px solid #f4c430;border-radius:6px;padding:12px 18px;margin:18px 0;}
+ .tip h4{color:var(--orange);}
+ .code-card{margin:12px 0;border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.12);}
+ .code-top{display:flex;justify-content:space-between;align-items:center;background:#2d2d2d;color:#ccc;padding:6px 12px;font-size:.8rem;}
+ .copy{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:3px 10px;font-size:.78rem;cursor:pointer;}
+ .copy:hover{background:rgba(255,255,255,.25);}
+ pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:.83rem;max-height:560px;overflow:auto;}
+ pre code.language-none{display:block;background:#2d2d2d;color:#e6e6e6;padding:14px 16px;white-space:pre;}
+ footer{text-align:center;padding:22px;font-size:.8rem;color:#888;margin-top:30px;border-top:1px solid #ddd;}
+ a.top{color:var(--blue);font-size:.8rem;text-decoration:none;}
+</style>
+<style>
+ .btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:7px 14px;border-radius:5px;font-size:.88rem;margin:6px 6px 6px 0;}
+ .btn:hover{opacity:.9} .tac{font-family:Consolas,monospace;color:var(--green);font-weight:700;}
+ .goalbox{background:#1e1e1e;color:#e6e6e6;font-family:Consolas,monospace;font-size:.82rem;padding:8px 12px;border-radius:5px;white-space:pre;overflow:auto;margin:4px 0;}
+ .steps td:first-child{white-space:nowrap;} details{margin:10px 0;background:#fff;border:1px solid #e3e3e3;border-radius:6px;padding:8px 14px;}
+ summary{cursor:pointer;color:var(--blue);font-weight:600;} .cnt{color:#888;font-size:.8rem;}
+ .quick{background:#eef7f1;border:1px solid #bfe0cc;border-radius:6px;padding:10px 16px;margin:0 0 22px;font-size:.9rem;}
+ .side{display:grid;grid-template-columns:1fr 1fr;gap:14px;} @media(max-width:760px){.side{grid-template-columns:1fr}}
+ .book{background:#fffaf2;border-left:4px solid var(--orange);padding:10px 14px;border-radius:4px;font-size:.9rem;}
+</style>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{ignoreHtmlClass:'tex2jax_ignore'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<style>
+ .toc ol li a.active{font-weight:700;color:var(--green);}
+ .toc ol li a.active::before{content:"▶ ";font-size:.7em;}
+ .toc .all{display:inline-block;margin-top:8px;font-size:.85rem;color:var(--blue);cursor:pointer;text-decoration:underline;background:none;border:0;padding:0;}
+ .container > section.hidden{display:none;}
+ .secnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:12px;border-top:1px solid #ddd;}
+ .secnav a{background:var(--blue);color:#fff;text-decoration:none;padding:7px 14px;border-radius:5px;font-size:.86rem;}
+ .secnav a.dis{visibility:hidden;}
+ .secnav .mid{background:#eee;color:var(--blue);}
+ @media print{.container > section.hidden{display:block!important;} .secnav,.toc .all{display:none;}}
+</style>
+</head>
+<body>
+<header><h1>Οδηγός Ανάγνωσης Αποδείξεων σε Lean</h1><p>«Στοιχεία Γραμμικής Άλγεβρας, Διαφορικού &amp; Ολοκληρωτικού Λογισμού» · Ν. Ματζάκος</p></header>
+<div class="breadcrumb"><a href="../../index.html">🏠 Αρχική</a> › <a href="../">Παραρτήματα</a> › Lean</div>
+<div class="container">
+<div class="goals"><h2>🎯 Στόχοι</h2><ul>
+<li>Να καταλαβαίνετε τι σημαίνει ότι μια απόδειξη <strong>ελέγχθηκε από υπολογιστή</strong>.</li>
+<li>Να ανοίγετε μια απόδειξη του βιβλίου στον Lean, χωρίς εγκατάσταση, και να την παρακολουθείτε βήμα προς βήμα.</li>
+<li>Να ξέρετε, για κάθε μορφή πρότασης ($\forall$, $\exists$, $\wedge$, $\Rightarrow$…), πώς αποδεικνύεται και πώς χρησιμοποιείται.</li>
+<li>Να αναγνωρίζετε στον Lean τους πίνακες, τα όρια, τη συνέχεια και τις παραγώγους του βιβλίου.</li>
+<li>Να βρίσκετε θεωρήματα της Mathlib και να γράφετε μόνοι σας μικρές αποδείξεις.</li>
+</ul></div>
+<div class="quick">⏱️ <strong>Γρήγορη αρχή:</strong> οι Ενότητες 1–4 αρκούν για να διαβάσετε μια απλή απόδειξη. Οι Ενότητες 5–9 είναι
+για όποιον θέλει να καταλαβαίνει κάθε βήμα των αποδείξεων του βιβλίου· οι 10–14 για όποιον θέλει να γράψει δικές του.</div>
+<nav class="toc"><strong>Περιεχόμενα</strong><ol>
+<li><a href="#s1">Τι είναι ο Lean και γιατί υπάρχει στο βιβλίο</a></li>
+<li><a href="#s2">Πώς τον τρέχω χωρίς εγκατάσταση</a></li>
+<li><a href="#s3">Η ανατομία μιας απόδειξης</a></li>
+<li><a href="#s4">Το παράθυρο στόχων: η απόδειξη βήμα προς βήμα</a></li>
+<li><a href="#s5">Στόχοι και υποθέσεις: τι κάνω με κάθε μορφή</a></li>
+<li><a href="#s6">Οι τακτικές που χρειάζεστε</a></li>
+<li><a href="#s7">Από τον συμβολισμό του βιβλίου στον Lean</a></li>
+<li><a href="#s8">Πίνακες και διανύσματα</a></li>
+<li><a href="#s9">Όρια, συνέχεια και παράγωγοι</a></li>
+<li><a href="#s10">Ολοκληρωμένα παραδείγματα από το βιβλίο</a></li>
+<li><a href="#s11">Παγίδες: εκεί που ο Lean διαφέρει από το χαρτί</a></li>
+<li><a href="#s12">Πώς βρίσκω το θεώρημα που χρειάζομαι</a></li>
+<li><a href="#s13">Ασκήσεις εξάσκησης</a></li>
+<li><a href="#s14">Συχνά μηνύματα λάθους</a></li>
+</ol><button class="all" id="showall" type="button">Εμφάνιση όλων των ενοτήτων σε μία σελίδα</button></nav>
+
+<section id="s1"><h2>1. Τι είναι ο Lean και γιατί υπάρχει στο βιβλίο</h2>
+<p>Ο <strong>Lean</strong> είναι γλώσσα προγραμματισμού και ταυτόχρονα <em>αποδεικτής θεωρημάτων</em>
+(<span class="en">proof assistant</span>): σε αυτόν γράφουμε μια μαθηματική πρόταση και την απόδειξή της τόσο
+αυστηρά, ώστε ο υπολογιστής ελέγχει κάθε βήμα. Αν ένα βήμα δεν προκύπτει λογικά από τα προηγούμενα,
+ο έλεγχος αποτυγχάνει και ο Lean δείχνει ακριβώς πού.</p>
+<p>Η <strong>Mathlib</strong> είναι η μεγάλη βιβλιοθήκη μαθηματικών του Lean: περιέχει ήδη αποδεδειγμένα
+εκατοντάδες χιλιάδες θεωρήματα (από τις ιδιότητες των πραγματικών αριθμών μέχρι τις ορίζουσες, τις παραγώγους και τα ολοκληρώματα),
+πάνω στα οποία χτίζονται οι αποδείξεις μας.</p>
+<p>Στις σελίδες αποδείξεων του βιβλίου (τα QR με την ένδειξη <em>Απόδειξη</em>) υπάρχουν δύο καρτέλες:</p>
+<ul>
+<li><strong>Μεγάλα Γλωσσικά Μοντέλα</strong>: μια εξήγηση στη φυσική γλώσσα, κατανοητή αλλά <em>χωρίς εγγύηση</em>· ένα μοντέλο μπορεί να κάνει λάθος.</li>
+<li><strong>Απόδειξη σε Lean</strong>: μια απόδειξη που <em>έχει ελεγχθεί από υπολογιστή</em>. Είναι πιο δύσκολη στην ανάγνωση, αλλά δεν μπορεί να είναι λάθος, εφόσον η διατύπωση του θεωρήματος είναι σωστή.</li>
+</ul>
+<div class="tip"><h4>💡 Τι ελέγχει και τι δεν ελέγχει ο Lean</h4><p>Ο Lean εγγυάται ότι η απόδειξη αποδεικνύει
+<em>αυτό που γράφτηκε</em>. Αν η διατύπωση του θεωρήματος στον Lean διαφέρει από αυτή του βιβλίου, ο έλεγχος δεν το
+καταλαβαίνει. Γι' αυτό σε κάθε σελίδα δίνουμε τη διατύπωση <strong>στο βιβλίο και στον Lean, δίπλα-δίπλα</strong>:
+αυτό το κομμάτι το ελέγχει ο αναγνώστης.</p></div>
+</section>
+<section id="s2"><h2>2. Πώς τον τρέχω χωρίς εγκατάσταση</h2>
+<ol>
+<li>Σε κάθε σελίδα απόδειξης, στην καρτέλα <em>Απόδειξη σε Lean</em>, πατήστε <strong>Άνοιξέ τον στον Lean</strong>.
+Ανοίγει ο online editor <a href="https://live.lean-lang.org" target="_blank" rel="noopener">live.lean-lang.org</a> με τον κώδικα ήδη φορτωμένο.</li>
+<li>Περιμένετε λίγα δευτερόλεπτα να φορτωθεί η Mathlib (η πρώτη φορά αργεί λίγο).</li>
+<li>Αν δεν εμφανίζεται κανένα κόκκινο σφάλμα, η απόδειξη <strong>ελέγχθηκε</strong>.</li>
+<li>Κάντε κλικ σε οποιαδήποτε γραμμή της απόδειξης: στο δεξί παράθυρο (<span class="en">Lean Infoview</span>) βλέπετε τι
+μένει να αποδειχθεί σε εκείνο το σημείο. Αυτό είναι το πιο χρήσιμο εργαλείο ανάγνωσης (Ενότητα 4).</li>
+</ol>
+<p>Ο online editor δουλεύει καλύτερα σε υπολογιστή. Για εγκατάσταση στον υπολογιστή σας
+(VS Code + επέκταση Lean 4) βλ. <a href="https://lean-lang.org/install/" target="_blank" rel="noopener">lean-lang.org/install</a>·
+για τα μαθήματα του βιβλίου <strong>δεν</strong> χρειάζεται.</p>
+</section>
+<section id="s3"><h2>3. Η ανατομία μιας απόδειξης</h2>
+<p>Η πρόταση $i^3=-i$ από το Κεφάλαιο 0, όπως γράφεται στον Lean:</p>
+<div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">import Mathlib
+
+open Complex
+
+theorem pow_three_I : I ^ 3 = -I := by
+  rw [pow_succ, I_sq]
+  ring</code></pre></div>
+<table class="cheat steps"><thead><tr><th>Κομμάτι</th><th>Τι σημαίνει</th></tr></thead><tbody>
+<tr><td><code>import Mathlib</code></td><td>Φορτώνει τη βιβλιοθήκη μαθηματικών (υπάρχει σε κάθε αρχείο μας).</td></tr>
+<tr><td><code>open Complex</code></td><td>Μας επιτρέπει να γράφουμε <code>I</code> αντί για <code>Complex.I</code>.</td></tr>
+<tr><td><code>theorem pow_three_I</code></td><td>Δηλώνουμε θεώρημα και του δίνουμε όνομα (για να το χρησιμοποιήσουμε αργότερα). Η λέξη <code>example</code> δηλώνει θεώρημα χωρίς όνομα.</td></tr>
+<tr><td><code>: I ^ 3 = -I</code></td><td>Μετά την άνω-κάτω τελεία: η <strong>διατύπωση</strong>, $i^3=-i$.</td></tr>
+<tr><td><code>:= by</code></td><td>Εδώ αρχίζει η απόδειξη. Το <code>by</code> σημαίνει ότι ακολουθούν <strong>τακτικές</strong>: εντολές που μετασχηματίζουν βήμα προς βήμα αυτό που μένει να αποδειχθεί.</td></tr>
+<tr><td><code>rw [pow_succ, I_sq]</code></td><td>Ξαναγράφει: $i^3=i^2\cdot i$ (θεώρημα <code>pow_succ</code>) και μετά $i^2=-1$ (θεώρημα <code>I_sq</code>).</td></tr>
+<tr><td><code>ring</code></td><td>Ο στόχος έγινε $(-1)\cdot i=-i$, αλγεβρική ταυτότητα που την κλείνει η <code>ring</code>.</td></tr>
+</tbody></table>
+<p>Μερικοί κανόνες ανάγνωσης:</p>
+<ul>
+<li>Οι υποθέσεις γράφονται σε παρενθέσεις πριν από την άνω-κάτω τελεία: <code>(x y : ℝ) (h : x &lt; y)</code> σημαίνει
+«έστω $x,y\in\mathbb{R}$ με $x&lt;y$». Το <code>h</code> είναι το <em>όνομα</em> της υπόθεσης.</li>
+<li>Οι εσοχές (κενά στην αρχή της γραμμής) έχουν σημασία: δείχνουν ποια βήματα ανήκουν στην ίδια απόδειξη.</li>
+<li>Γραμμές που ξεκινούν με <code>--</code> είναι σχόλια· σε αυτά γράφουμε στα ελληνικά τι γίνεται σε κάθε βήμα.</li>
+<li>Η λέξη <code>sorry</code> σημαίνει «εδώ λείπει απόδειξη»: ο Lean τη δέχεται, αλλά βγάζει προειδοποίηση
+<em>declaration uses 'sorry'</em>. Στις ασκήσεις των σελίδων καλείστε να την αντικαταστήσετε.</li>
+</ul>
+</section>
+<section id="s4"><h2>4. Το παράθυρο στόχων: η απόδειξη βήμα προς βήμα</h2>
+<p>Ο Lean κρατά σε κάθε σημείο της απόδειξης μια κατάσταση: πάνω τις <strong>υποθέσεις</strong> που έχουμε,
+κάτω, μετά το σύμβολο <code>⊢</code>, τον <strong>στόχο</strong> (τι μένει να δείξουμε). Για την απόδειξη της
+προηγούμενης ενότητας, κάνοντας κλικ γραμμή-γραμμή βλέπουμε:</p>
+<table class="cheat"><thead><tr><th>Μετά τη γραμμή</th><th>Στόχος στο Infoview</th></tr></thead><tbody>
+<tr><td><code>:= by</code></td><td><div class="goalbox">⊢ I ^ 3 = -I</div></td></tr>
+<tr><td><code>rw [pow_succ, …</code></td><td><div class="goalbox">⊢ I ^ 2 * I = -I</div></td></tr>
+<tr><td><code>…, I_sq]</code></td><td><div class="goalbox">⊢ -1 * I = -I</div></td></tr>
+<tr><td><code>ring</code></td><td><div class="goalbox">No goals</div></td></tr>
+</tbody></table>
+<p>Το μήνυμα <strong>No goals</strong> σημαίνει ότι η απόδειξη ολοκληρώθηκε. Έτσι διαβάζεται κάθε απόδειξη
+σε Lean: όχι σαν κείμενο από πάνω προς τα κάτω, αλλά παρακολουθώντας πώς <em>μικραίνει</em> ο στόχος.</p>
+</section>
+
+<section id="s5"><h2>5. Στόχοι και υποθέσεις: τι κάνω με κάθε μορφή</h2>
+<p>Κάθε πρόταση έχει μια <em>μορφή</em> και για κάθε μορφή υπάρχουν δύο ερωτήματα: πώς την <strong>αποδεικνύω</strong>,
+όταν είναι ο στόχος, και πώς τη <strong>χρησιμοποιώ</strong>, όταν είναι υπόθεση. Ο πίνακας αυτός είναι το πιο χρήσιμο
+εργαλείο για να διαβάσετε μια απόδειξη: κοιτάζετε τη μορφή του στόχου στο Infoview και ξέρετε τι θα ακολουθήσει.</p>
+<table class="cheat"><thead><tr><th>Μορφή</th><th>Ως στόχος: πώς την αποδεικνύω</th><th>Ως υπόθεση <code>h</code>: πώς τη χρησιμοποιώ</th></tr></thead><tbody>
+<tr><td>$\forall x,\ P(x)$<br><code>∀ x, P x</code></td><td><code>intro x</code>: «έστω τυχαίο $x$»</td><td><code>h a</code>: εφαρμογή για συγκεκριμένο $a$ (ή <code>specialize h a</code>)</td></tr>
+<tr><td>$P\Rightarrow Q$<br><code>P → Q</code></td><td><code>intro hp</code>: «έστω ότι ισχύει $P$»</td><td><code>h hp</code>, αν έχουμε <code>hp : P</code>· ή <code>apply h</code> όταν ο στόχος είναι $Q$</td></tr>
+<tr><td>$P\wedge Q$<br><code>P ∧ Q</code></td><td><code>constructor</code> (δύο στόχοι) ή <code>exact ⟨hp, hq⟩</code></td><td><code>obtain ⟨hp, hq⟩ := h</code>· ή <code>h.1</code>, <code>h.2</code></td></tr>
+<tr><td>$P\vee Q$<br><code>P ∨ Q</code></td><td><code>left</code> ή <code>right</code>: διαλέγουμε ποιο αποδεικνύουμε</td><td><code>rcases h with hp | hq</code>: απόδειξη κατά περιπτώσεις</td></tr>
+<tr><td>$\exists x,\ P(x)$<br><code>∃ x, P x</code></td><td><code>use a</code>: δίνουμε το $x$ που ζητείται</td><td><code>obtain ⟨x, hx⟩ := h</code>: «έστω $x$ με $P(x)$»</td></tr>
+<tr><td>$P\Leftrightarrow Q$<br><code>P ↔ Q</code></td><td><code>constructor</code>: δύο κατευθύνσεις</td><td><code>rw [h]</code>· ή <code>h.mp</code> ($P\Rightarrow Q$), <code>h.mpr</code> ($Q\Rightarrow P$)</td></tr>
+<tr><td>$\neg P$<br><code>¬ P</code></td><td><code>intro hp</code> και καταλήγουμε σε άτοπο (στόχος <code>False</code>)</td><td><code>exact h hp</code> όταν έχουμε <code>hp : P</code> και στόχο <code>False</code></td></tr>
+<tr><td>$a=b$, $a\le b$, $a&lt;b$</td><td><code>rfl</code>, <code>ring</code>, <code>norm_num</code>, <code>linarith</code>, <code>positivity</code></td><td><code>rw [h]</code>· ή <code>linarith</code>, που χρησιμοποιεί μόνη της τις υποθέσεις</td></tr>
+<tr><td>Άτοπο<br><code>False</code></td><td><code>by_contra h</code>: υποθέτουμε το αντίθετο του στόχου</td><td><code>linarith</code> ή <code>exact absurd …</code>, αν οι υποθέσεις αντιφάσκουν</td></tr>
+</tbody></table>
+<p>Η άρνηση $\neg P$ στον Lean <em>είναι</em> η συνεπαγωγή $P\Rightarrow\text{False}$ και το $a\neq b$ είναι το
+$\neg(a=b)$· γι' αυτό και τα δύο αρχίζουν με <code>intro</code>. Παραδείγματα για κάθε γραμμή του πίνακα:</p>
+<div class="example"><h4>Υπάρχει: <span class="tac">use</span></h4><p>Για να δείξουμε ότι υπάρχει $x$ με $x^2=4$, δίνουμε τον αριθμό $2$· μένει να ελεγχθεί ότι $2^2=4$.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : ∃ x : ℝ, x ^ 2 = 4 := by
+  use 2
+  norm_num</code></pre></div></div>
+<div class="example"><h4>Διάζευξη ως υπόθεση: <span class="tac">rcases</span></h4><p>Απόδειξη κατά περιπτώσεις: σε καθεμία ($x=1$ ή $x=2$) το $0&lt;x$ βγαίνει γραμμικά.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (x : ℝ) (h : x = 1 ∨ x = 2) : 0 &lt; x := by
+  rcases h with h1 | h2
+  · linarith
+  · linarith</code></pre></div></div>
+<div class="example"><h4>Άρνηση ως στόχος: <span class="tac">intro</span> και άτοπο</h4><p>Για να δείξουμε ότι <em>δεν</em> ισχύει $x\le0$, υποθέτουμε ότι ισχύει (<code>hx</code>) και η <code>linarith</code> βρίσκει την αντίφαση με το $0&lt;x$.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (x : ℝ) (h : 0 &lt; x) : ¬ (x ≤ 0) := by
+  intro hx
+  linarith</code></pre></div></div>
+<div class="example"><h4>Ισοδυναμία: <span class="tac">constructor</span></h4><p>Δύο κατευθύνσεις, καθεμία με τη δική της υπόθεση.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (x : ℝ) : 2 * x = 6 ↔ x = 3 := by
+  constructor
+  · intro h
+    linarith
+  · intro h
+    linarith</code></pre></div></div>
+<div class="example"><h4>«Για κάθε» ως υπόθεση: εφαρμογή</h4><p>Η υπόθεση <code>h</code> λέει «για κάθε $x$, $f(x)\ge0$»· το <code>h 5</code> είναι η ειδική περίπτωση $x=5$.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (f : ℝ → ℝ) (h : ∀ x, f x ≥ 0) : f 5 ≥ 0 := by
+  exact h 5</code></pre></div></div>
+<div class="example"><h4>Απαγωγή σε άτοπο: <span class="tac">by_contra</span></h4><p>Αν $x\neq0$ τότε $x^2&gt;0$, που αντιφάσκει με το $x^2\le0$. Μετά το <code>by_contra hx</code> έχουμε <code>hx : ¬ x = 0</code> και στόχο <code>False</code>· η <code>positivity</code> χρησιμοποιεί το <code>hx</code> για να δείξει $x^2&gt;0$.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (x : ℝ) (h : x ^ 2 ≤ 0) : x = 0 := by
+  by_contra hx
+  have h2 : 0 &lt; x ^ 2 := by positivity
+  linarith</code></pre></div></div>
+</section>
+<section id="s6"><h2>6. Οι τακτικές που χρειάζεστε</h2>
+<p>Στις 147 αποδείξεις σε Lean του βιβλίου χρησιμοποιούνται λίγες τακτικές ξανά και ξανά. Ο αριθμός
+δίπλα σε κάθε τακτική δείχνει πόσες φορές εμφανίζεται στο υλικό μας. Κάθε παράδειγμα μπορείτε να το
+αντιγράψετε στον online editor (μετά από μια γραμμή <code>import Mathlib</code>).</p>
+<div class="example"><h4><span class="tac">intro</span> <span class="cnt">· 130 εμφανίσεις</span></h4><p>Εισάγει μια μεταβλητή ή υπόθεση: από στόχο «για κάθε $x$…» ή «αν $P$ τότε…» περνάμε στο «έστω $x$» ή «έστω ότι ισχύει $P$».</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : ∀ x : ℝ, x + 0 = x := by
+  intro x
+  ring</code></pre></div></div>
+<div class="example"><h4><span class="tac">rw [h]</span> <span class="cnt">· 538 εμφανίσεις</span></h4><p>Ξαναγράφει (rewrite) τον στόχο χρησιμοποιώντας μια ισότητα <code>h : a = b</code>: όπου βρει <code>a</code> βάζει <code>b</code>. Με <code>rw [← h]</code> αντικαθιστά προς την αντίθετη κατεύθυνση.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (a b : ℝ) (h : a = b) : a + 1 = b + 1 := by
+  rw [h]</code></pre></div></div>
+<div class="example"><h4><span class="tac">have</span> <span class="cnt">· 481 εμφανίσεις</span></h4><p>Αποδεικνύει ένα ενδιάμεσο συμπέρασμα (λήμμα μέσα στην απόδειξη) και το κρατά με όνομα για τη συνέχεια. Είναι το «Θα δείξουμε πρώτα ότι…» της χαρτιού-και-μολυβιού απόδειξης.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (x : ℝ) (h : 2 * x = 6) : x = 3 := by
+  have h2 : 2 * x = 2 * 3 := by linarith
+  linarith</code></pre></div></div>
+<div class="example"><h4><span class="tac">exact</span> <span class="cnt">· 253 εμφανίσεις</span></h4><p>Κλείνει τον στόχο δίνοντας ακριβώς τον όρο που τον αποδεικνύει: μια υπόθεση ή ένα θεώρημα του Mathlib.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (a : ℝ) (h : 0 &lt; a) : 0 &lt; a := by
+  exact h</code></pre></div></div>
+<div class="example"><h4><span class="tac">apply</span> <span class="cnt">· 38 εμφανίσεις</span></h4><p>Εφαρμόζει ένα θεώρημα του οποίου το συμπέρασμα ταιριάζει με τον στόχο· οι υποθέσεις του θεωρήματος γίνονται νέοι στόχοι.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b := by
+  apply mul_nonneg
+  · exact ha
+  · exact hb</code></pre></div></div>
+<div class="example"><h4><span class="tac">linarith</span> <span class="cnt">· 93 εμφανίσεις</span></h4><p>Αποδεικνύει αυτόματα γραμμικές ανισότητες και ισότητες που προκύπτουν από τις υποθέσεις (με πρόσθεση και πολλαπλασιασμό επί θετικές σταθερές).</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (x y : ℝ) (h1 : x &lt; y) (h2 : y &lt; 3) : x &lt; 3 := by
+  linarith</code></pre></div></div>
+<div class="example"><h4><span class="tac">ring</span> <span class="cnt">· 81 εμφανίσεις</span></h4><p>Αποδεικνύει αλγεβρικές ταυτότητες (αναπτύγματα, παραγοντοποιήσεις) σε αντιμεταθετικούς δακτυλίους, όπως οι $\mathbb{R}$, $\mathbb{C}$.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (a b : ℝ) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by
+  ring</code></pre></div></div>
+<div class="example"><h4><span class="tac">norm_num</span> <span class="cnt">· 21 εμφανίσεις</span></h4><p>Κάνει αριθμητικούς υπολογισμούς με συγκεκριμένους αριθμούς και κλείνει τον στόχο.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : (2 : ℝ) ^ 10 = 1024 := by
+  norm_num</code></pre></div></div>
+<div class="example"><h4><span class="tac">constructor</span> <span class="cnt">· 54 εμφανίσεις</span></h4><p>Σπάει έναν στόχο της μορφής $P \wedge Q$ (ή $P \leftrightarrow Q$) σε δύο στόχους, που λύνονται ο καθένας μετά από τελεία «·».</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (x : ℝ) (h : x = 2) : 0 &lt; x ∧ x &lt; 3 := by
+  constructor
+  · linarith
+  · linarith</code></pre></div></div>
+<div class="example"><h4><span class="tac">obtain</span> <span class="cnt">· 81 εμφανίσεις</span></h4><p>Ανοίγει μια υπόθεση σύνθετης μορφής ($P \wedge Q$, «υπάρχει $x$ ώστε…») στα κομμάτια της. Η <code>rintro</code> κάνει το ίδιο ταυτόχρονα με την <code>intro</code>.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (x : ℝ) (h : 0 &lt; x ∧ x &lt; 1) : x &lt; 2 := by
+  obtain ⟨h1, h2⟩ := h
+  linarith</code></pre></div></div>
+<div class="example"><h4><span class="tac">calc</span> <span class="cnt">· 16 εμφανίσεις</span></h4><p>Γράφει μια αλυσίδα ισοτήτων/ανισοτήτων βήμα προς βήμα, ακριβώς όπως στο χαρτί· κάθε κρίκος έχει τη δική του αιτιολόγηση.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (a b c : ℝ) (h1 : a &lt; b) (h2 : b ≤ c) : a &lt; c := by
+  calc a &lt; b := h1
+    _ ≤ c := h2</code></pre></div></div>
+<div class="example"><h4><span class="tac">positivity</span> <span class="cnt">· 10 εμφανίσεις</span></h4><p>Αποδεικνύει ότι μια παράσταση είναι θετική ή μη αρνητική (τετράγωνα, απόλυτες τιμές, εκθετικά…).</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (x : ℝ) : 0 &lt; x ^ 2 + 1 := by
+  positivity</code></pre></div></div>
+<div class="example"><h4><span class="tac">omega</span> <span class="cnt">· 10 εμφανίσεις</span></h4><p>Λύνει αυτόματα προβλήματα γραμμικής αριθμητικής με φυσικούς και ακεραίους, μαζί με <code>%</code> (υπόλοιπο) και <code>/</code> (πηλίκο).</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (n : ℕ) (h : n % 4 = 1) : (n + 3) % 4 = 0 := by
+  omega</code></pre></div></div>
+<h3>Και μερικές ακόμη</h3><table class="cheat"><thead><tr><th>Τακτική</th><th>Τι κάνει</th><th>Εμφανίσεις</th></tr></thead><tbody>
+<tr><td><code>refine</code></td><td>Σαν την <code>exact</code>, αλλά αφήνει «τρύπες» <code>?_</code> που γίνονται νέοι στόχοι.</td><td>77</td></tr>
+<tr><td><code>simp only [...]</code></td><td>Απλοποιεί τον στόχο χρησιμοποιώντας μόνο τους κανόνες της λίστας.</td><td>60</td></tr>
+<tr><td><code>field_simp</code></td><td>Απαλείφει παρονομαστές (με υποθέσεις ότι είναι $\neq 0$), συνήθως ακολουθείται από <code>ring</code>.</td><td>13</td></tr>
+<tr><td><code>ext</code></td><td>Δύο συναρτήσεις/πίνακες/διανύσματα είναι ίσα αν είναι ίσα σε κάθε σημείο/στοιχείο.</td><td>17</td></tr>
+<tr><td><code>induction</code></td><td>Απόδειξη με μαθηματική επαγωγή.</td><td>6</td></tr>
+<tr><td><code>left / right</code></td><td>Για στόχο $P \vee Q$: επιλέγουμε ποιο από τα δύο θα αποδείξουμε.</td><td>7</td></tr>
+<tr><td><code>abel</code></td><td>Σαν τη <code>ring</code>, για πρόσθεση και αφαίρεση (π.χ. διανυσμάτων), όπου δεν υπάρχει πολλαπλασιασμός.</td><td>3</td></tr>
+<tr><td><code>fun_prop</code></td><td>Αποδεικνύει αυτόματα συνέχεια ή παραγωγισιμότητα συναρτήσεων που χτίζονται από απλούστερες.</td><td>—</td></tr>
+<tr><td><code>simpa using h</code></td><td>Απλοποιεί και τον στόχο και την <code>h</code> και κλείνει τον στόχο με την <code>h</code>.</td><td>—</td></tr>
+<tr><td><code>funext x</code></td><td>Δύο συναρτήσεις είναι ίσες αν δίνουν την ίδια τιμή για κάθε $x$ (όπως η <code>ext</code>).</td><td>—</td></tr>
+</tbody></table></section>
+<section id="s7"><h2>7. Από τον συμβολισμό του βιβλίου στον Lean</h2>
+<p>Οι πιο συχνές αντιστοιχίες στο υλικό μας. Οι ειδικοί συμβολισμοί για πίνακες και όρια εξηγούνται αναλυτικά στις Ενότητες 8 και 9.</p>
+<table class="cheat"><thead><tr><th>Στο βιβλίο</th><th>Στον Lean / Mathlib</th></tr></thead><tbody>
+<tr><td>$\mathbb{N}$, $\mathbb{Z}$, $\mathbb{R}$, $\mathbb{C}$</td><td><code>ℕ</code>, <code>ℤ</code>, <code>ℝ</code>, <code>ℂ</code></td></tr>
+<tr><td>$x\in\mathbb{R}$</td><td><code>(x : ℝ)</code></td></tr>
+<tr><td>$\forall x,\ \exists x,\ \wedge,\ \vee,\ \neg,\ \Rightarrow,\ \Leftrightarrow$</td><td><code>∀ x,</code> <code>∃ x,</code> <code>∧</code> <code>∨</code> <code>¬</code> <code>→</code> <code>↔</code></td></tr>
+<tr><td>$|a|$</td><td><code>|a|</code></td></tr>
+<tr><td>$i$, $\bar z$</td><td><code>Complex.I</code> (ή <code>I</code> μετά από <code>open Complex</code>), <code>conj z</code></td></tr>
+<tr><td>$\sqrt{x}$, $e^x$, $\ln x$, $\sin x$, $\pi$</td><td><code>Real.sqrt x</code>, <code>Real.exp x</code>, <code>Real.log x</code>, <code>Real.sin x</code>, <code>Real.pi</code></td></tr>
+<tr><td>$\sum_{k=0}^{n-1} a_k$</td><td><code>∑ k ∈ Finset.range n, a k</code></td></tr>
+<tr><td>Πίνακας $m\times n$ με πραγματικά στοιχεία, $\det A$</td><td><code>Matrix (Fin m) (Fin n) ℝ</code>, <code>A.det</code></td></tr>
+<tr><td>Διάνυσμα του $\mathbb{R}^n$</td><td><code>Fin n → ℝ</code></td></tr>
+<tr><td>Διάσταση, γραμμική ανεξαρτησία, υπόχωρος</td><td><code>finrank</code>, <code>LinearIndependent</code>, <code>Submodule</code></td></tr>
+<tr><td>$\lim_{n\to\infty} a_n = L$</td><td><code>Tendsto a atTop (𝓝 L)</code></td></tr>
+<tr><td>$f'(x_0)=c$</td><td><code>HasDerivAt f c x₀</code> (ή <code>deriv f x₀ = c</code>)</td></tr>
+<tr><td>$f$ συνεχής στο $x_0$</td><td><code>ContinuousAt f x₀</code></td></tr>
+<tr><td>$\int_a^b f(x)\,dx$</td><td><code>∫ x in a..b, f x</code></td></tr>
+<tr><td>Η σειρά $\sum a_n$ συγκλίνει</td><td><code>Summable a</code></td></tr>
+<tr><td>$f:\mathbb{R}\to\mathbb{R}$, $f(x)$</td><td><code>(f : ℝ → ℝ)</code>, <code>f x</code> (χωρίς παρενθέσεις)</td></tr>
+<tr><td>$x\mapsto x^2+1$</td><td><code>fun x => x ^ 2 + 1</code></td></tr>
+<tr><td>Ακολουθία $(a_n)_{n\in\mathbb{N}}$</td><td><code>(a : ℕ → ℝ)</code>, ο όρος $a_n$ είναι <code>a n</code></td></tr>
+<tr><td>$\sup_n a_n$, $\inf_n a_n$</td><td><code>⨆ n, a n</code>, <code>⨅ n, a n</code></td></tr>
+</tbody></table>
+<div class="tip"><h4>💡 Πώς γράφω τα σύμβολα;</h4><p>Στον editor πληκτρολογείτε <code>\R</code> και διάστημα για <code>ℝ</code>,
+<code>\N</code> για <code>ℕ</code>, <code>\forall</code> για <code>∀</code>, <code>\exists</code> για <code>∃</code>, <code>\and</code> για <code>∧</code>,
+<code>\or</code> για <code>∨</code>, <code>\not</code> για <code>¬</code>, <code>\to</code> για <code>→</code>, <code>\iff</code> για <code>↔</code>,
+<code>\le</code> για <code>≤</code>, <code>\ne</code> για <code>≠</code>, <code>\&lt;</code> και <code>\&gt;</code> για <code>⟨ ⟩</code>,
+<code>\e</code> για <code>ε</code>, <code>\d</code> για <code>δ</code>, <code>x\0</code> για <code>x₀</code>, <code>\nhds</code> για <code>𝓝</code>.
+Περνώντας το ποντίκι πάνω από ένα σύμβολο βλέπετε πώς γράφεται.</p></div>
+<p><strong>Συναρτήσεις χωρίς παρενθέσεις.</strong> Στον Lean γράφουμε <code>f x</code> αντί για $f(x)$ και <code>f (x + 1)</code> αντί για $f(x+1)$.
+Ένα θεώρημα είναι κι αυτό «συνάρτηση»: το <code>mul_nonneg ha hb</code> παίρνει δύο αποδείξεις (ότι $0\le a$ και $0\le b$) και επιστρέφει απόδειξη ότι $0\le ab$.</p>
+</section>
+<section id="s8"><h2>8. Πίνακες και διανύσματα</h2>
+<p>Η λέξη <code>Matrix</code> εμφανίζεται πάνω από 200 φορές στις αποδείξεις του Μέρους Ι. Τα βασικά:</p>
+<table class="cheat"><thead><tr><th>Στο βιβλίο</th><th>Στον Lean</th><th>Σχόλιο</th></tr></thead><tbody>
+<tr><td>$A\in\mathcal{M}_{m\times n}(\mathbb{R})$</td><td><code>A : Matrix (Fin m) (Fin n) ℝ</code></td><td><code>Fin m</code> = οι δείκτες $0,1,\dots,m-1$</td></tr>
+<tr><td>Στοιχείο $a_{ij}$</td><td><code>A i j</code></td><td>Η αρίθμηση ξεκινά από το <strong>0</strong>: το $a_{12}$ είναι <code>A 0 1</code></td></tr>
+<tr><td>$\mathbf{x}\in\mathbb{R}^n$</td><td><code>x : Fin n → ℝ</code></td><td>Διάνυσμα = συνάρτηση από τους δείκτες στους αριθμούς</td></tr>
+<tr><td>$\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}$, $(1,1)$</td><td><code>!![1, 2; 3, 4]</code>, <code>![1, 1]</code></td><td>Το <code>;</code> χωρίζει γραμμές</td></tr>
+<tr><td>$AB$, $A\mathbf{x}$</td><td><code>A * B</code>, <code>A *ᵥ x</code></td><td><code>*ᵥ</code>: πίνακας επί διάνυσμα (<code>mulVec</code>)</td></tr>
+<tr><td>$A^T$, $A^{-1}$, $I$, $\det A$</td><td><code>Aᵀ</code>, <code>A⁻¹</code>, <code>1</code>, <code>A.det</code></td><td></td></tr>
+<tr><td>Στήλη $j$ του $A$</td><td><code>A.col j</code></td><td>Π.χ. «οι στήλες είναι γραμμικά ανεξάρτητες»: <code>LinearIndependent ℝ A.col</code></td></tr>
+<tr><td>Ο $A$ με τη στήλη $i$ αντικατεστημένη από $\mathbf{b}$</td><td><code>A.updateCol i b</code></td><td>Κανόνας Cramer</td></tr>
+<tr><td>$\dim V$, $\langle S\rangle$, $\ker T$</td><td><code>finrank ℝ V</code>, <code>Submodule.span ℝ S</code>, <code>LinearMap.ker T</code></td><td></td></tr>
+</tbody></table>
+<div class="tip"><h4>⚠️ Πρώτα <code>open Matrix</code></h4><p>Οι συμβολισμοί <code>*ᵥ</code> και <code>ᵀ</code> λειτουργούν μόνο αφού γράψουμε
+<code>open Matrix</code> μετά το <code>import Mathlib</code>· γι' αυτό υπάρχει σε κάθε αρχείο του Μέρους Ι. Χωρίς αυτό ο Lean
+βγάζει ακατανόητο μήνυμα λάθους (<em>elaboration function … has not been implemented</em>). Όλα τα παρακάτω παραδείγματα το προϋποθέτουν.</p></div>
+<div class="example"><h4>Ορίζουσα $2\times2$</h4><p>Το θεώρημα <code>Matrix.det_fin_two_of</code> είναι ο τύπος $\det\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}=ad-bc$· μετά μένει αριθμητική.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : !![(1 : ℝ), 2; 3, 4].det = -2 := by
+  rw [Matrix.det_fin_two_of]
+  norm_num</code></pre></div></div>
+<div class="example"><h4>Οι δείκτες ξεκινούν από το 0</h4><p>Το στοιχείο της 1ης γραμμής, 2ης στήλης.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : !![(1 : ℝ), 2; 3, 4] 0 1 = 2 := by
+  rfl</code></pre></div></div>
+<div class="example"><h4>Πίνακας επί διάνυσμα</h4><p>$\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}3\\7\end{bmatrix}$. Δύο διανύσματα είναι ίσα αν είναι ίσα κατά συντεταγμένη (<code>ext i</code>)· η <code>fin_cases i</code> εξετάζει χωριστά $i=0$ και $i=1$.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : !![(1 : ℝ), 2; 3, 4] *ᵥ ![1, 1] = ![3, 7] := by
+  ext i
+  fin_cases i &lt;;&gt; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] &lt;;&gt; norm_num</code></pre></div></div>
+<div class="example"><h4>$(AB)^T=B^TA^T$</h4><p>Γνωστή ιδιότητα του βιβλίου (Κεφ. 2)· στη Mathlib υπάρχει ήδη ως <code>Matrix.transpose_mul</code>.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (A B : Matrix (Fin 2) (Fin 2) ℝ) : (A * B)ᵀ = Bᵀ * Aᵀ := by
+  exact Matrix.transpose_mul A B</code></pre></div></div>
+<div class="example"><h4>Ο πυρήνας είναι κλειστός ως προς την πρόσθεση</h4><p>Αν $A\mathbf{x}=\mathbf{0}$ και $A\mathbf{y}=\mathbf{0}$ τότε $A(\mathbf{x}+\mathbf{y})=A\mathbf{x}+A\mathbf{y}=\mathbf{0}+\mathbf{0}=\mathbf{0}$: κάθε ισότητα της αλυσίδας είναι ένα όνομα μέσα στο <code>rw</code>.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (A : Matrix (Fin 3) (Fin 3) ℝ) (x y : Fin 3 → ℝ)
+    (hx : A *ᵥ x = 0) (hy : A *ᵥ y = 0) : A *ᵥ (x + y) = 0 := by
+  rw [Matrix.mulVec_add, hx, hy, add_zero]</code></pre></div></div>
+</section>
+<section id="s9"><h2>9. Όρια, συνέχεια και παράγωγοι</h2>
+<p>Στο Μέρος ΙΙ του βιβλίου τα όρια ορίζονται με $\varepsilon$–$N$ και $\varepsilon$–$\delta$. Η Mathlib τα γράφει όλα με μία
+ενιαία έννοια, το <code>Tendsto</code> («τείνει»), που εμφανίζεται πάνω από 100 φορές στις αποδείξεις μας. Η ιδέα:
+<code>Tendsto f F G</code> σημαίνει «όταν η μεταβλητή κινείται όπως λέει το <code>F</code>, η τιμή $f$ καταλήγει εκεί που λέει το <code>G</code>».</p>
+<table class="cheat"><thead><tr><th>Σύμβολο</th><th>Διαβάζεται</th></tr></thead><tbody>
+<tr><td><code>atTop</code></td><td>«καθώς $n\to\infty$» (ή $x\to+\infty$)</td></tr>
+<tr><td><code>𝓝 L</code></td><td>«όσο κοντά θέλουμε στο $L$» (οι γειτονιές του $L$)</td></tr>
+<tr><td><code>𝓝[≠] x₀</code></td><td>«$x\to x_0$ με $x\neq x_0$», όπως στον ορισμό του ορίου συνάρτησης</td></tr>
+<tr><td><code>∀ᶠ x in 𝓝[≠] x₀, P x</code></td><td>«για $x$ αρκετά κοντά στο $x_0$ ισχύει $P(x)$»· με <code>atTop</code>: «για όλα τα $n$ από κάποιο $N$ και μετά»</td></tr>
+</tbody></table>
+<table class="cheat"><thead><tr><th>Στο βιβλίο</th><th>Στον Lean</th></tr></thead><tbody>
+<tr><td>$\displaystyle\lim_{n\to\infty}a_n=L$</td><td><code>Tendsto a atTop (𝓝 L)</code></td></tr>
+<tr><td>$\displaystyle\lim_{n\to\infty}a_n=+\infty$</td><td><code>Tendsto a atTop atTop</code></td></tr>
+<tr><td>$\displaystyle\lim_{x\to x_0}f(x)=L$</td><td><code>Tendsto f (𝓝[≠] x₀) (𝓝 L)</code></td></tr>
+<tr><td>$f$ συνεχής στο $x_0$</td><td><code>ContinuousAt f x₀</code> &nbsp;(ισοδύναμα <code>Tendsto f (𝓝 x₀) (𝓝 (f x₀))</code>)</td></tr>
+<tr><td>$f'(x_0)=c$</td><td><code>HasDerivAt f c x₀</code></td></tr>
+<tr><td>$f$ παραγωγίσιμη στο $x_0$, η τιμή $f'(x_0)$</td><td><code>DifferentiableAt ℝ f x₀</code>, <code>deriv f x₀</code></td></tr>
+<tr><td>$\int_a^b f(x)\,dx$</td><td><code>∫ x in a..b, f x</code></td></tr>
+</tbody></table>
+<p><strong>Πίσω στο $\varepsilon$–$N$.</strong> Το θεώρημα <code>Metric.tendsto_atTop</code> λέει ότι το <code>Tendsto a atTop (𝓝 L)</code>
+είναι ακριβώς ο ορισμός του βιβλίου: για κάθε $\varepsilon&gt;0$ υπάρχει $N$ ώστε $|a_n-L|&lt;\varepsilon$ για κάθε $n\ge N$
+(στον Lean η απόσταση γράφεται <code>dist (a n) L</code>). Με <code>rw [Metric.tendsto_atTop]</code> μια απόδειξη γυρίζει στη γλώσσα του βιβλίου:</p>
+<div class="example"><h4>$\displaystyle\lim_{n\to\infty}\frac{1}{n+1}=0$ με $\varepsilon$–$N$</h4><p>Η απόδειξη του βιβλίου: δοθέντος $\varepsilon&gt;0$, διαλέγουμε φυσικό $N&gt;1/\varepsilon$ (αρχιμήδεια ιδιότητα)· τότε για $n\ge N$
+είναι $n+1&gt;1/\varepsilon$, δηλαδή $\frac{1}{n+1}&lt;\varepsilon$. Γραμμή προς γραμμή:</p>
+<table class="cheat steps"><tbody>
+<tr><td><code>rw [Metric.tendsto_atTop]</code></td><td>Ο στόχος γίνεται: $\forall\varepsilon&gt;0,\ \exists N,\ \forall n\ge N,\ \mathrm{dist}(a_n,0)&lt;\varepsilon$.</td></tr>
+<tr><td><code>intro ε hε</code></td><td>«Έστω $\varepsilon&gt;0$.»</td></tr>
+<tr><td><code>obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)</code></td><td>Αρχιμήδεια ιδιότητα: υπάρχει φυσικός $N&gt;1/\varepsilon$.</td></tr>
+<tr><td><code>refine ⟨N, fun n hn => ?_⟩</code></td><td>Αυτό το $N$ είναι το ζητούμενο· «έστω $n\ge N$».</td></tr>
+<tr><td><code>have hn' …</code>, <code>have hpos …</code></td><td>Το $N\le n$ ως πραγματικοί αριθμοί (Ενότητα 11) και $n+1&gt;0$.</td></tr>
+<tr><td><code>rw [Real.dist_eq, …]</code></td><td>$\mathrm{dist}(a_n,0)=\left|\frac{1}{n+1}-0\right|=\frac{1}{n+1}$, και το $\frac{1}{n+1}&lt;\varepsilon$ γίνεται $1&lt;\varepsilon(n+1)$.</td></tr>
+<tr><td>τα δύο τελευταία βήματα</td><td>$\frac1\varepsilon&lt;N+1\le n+1$, άρα $1&lt;(n+1)\varepsilon$, και η <code>linarith</code> κλείνει.</td></tr>
+</tbody></table><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : Tendsto (fun n : ℕ =&gt; 1 / ((n : ℝ) + 1)) atTop (𝓝 0) := by
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)
+  refine ⟨N, fun n hn =&gt; ?_⟩
+  have hn&#x27; : (N : ℝ) ≤ n := by exact_mod_cast hn
+  have hpos : (0 : ℝ) &lt; (n : ℝ) + 1 := by positivity
+  rw [Real.dist_eq, sub_zero, abs_of_pos (by positivity), div_lt_iff₀ hpos]
+  have h1 : 1 / ε &lt; (n : ℝ) + 1 := by linarith
+  rw [div_lt_iff₀ hε] at h1
+  linarith</code></pre></div><p class="cnt">Χρειάζεται <code>open Filter Topology</code> μετά το <code>import Mathlib</code>, για τα <code>Tendsto</code>, <code>atTop</code>, <code>𝓝</code>.</p></div>
+<h3>Η «άλγεβρα των ορίων» με τελεία</h3>
+<p>Οι ιδιότητες των ορίων του βιβλίου (όριο αθροίσματος, γινομένου…) γράφονται στον Lean με τελεία μετά την υπόθεση:
+αν <code>ha : Tendsto a atTop (𝓝 A)</code> και <code>hb : Tendsto b atTop (𝓝 B)</code>, τότε <code>ha.add hb</code> είναι το όριο
+του αθροίσματος, <code>ha.mul hb</code> του γινομένου, <code>ha.sub hb</code> της διαφοράς, <code>ha.const_mul c</code> του $c\,a_n$. Το ίδιο ισχύει για τις
+παραγώγους: <code>hf.add hg</code>, <code>hf.mul hg</code>, <code>hf.const_mul c</code>.</p>
+<div class="example"><h4>Όριο αθροίσματος</h4><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (a b : ℕ → ℝ) (A B : ℝ) (ha : Tendsto a atTop (𝓝 A))
+    (hb : Tendsto b atTop (𝓝 B)) : Tendsto (fun n =&gt; a n + b n) atTop (𝓝 (A + B)) :=
+  ha.add hb</code></pre></div></div>
+<div class="example"><h4>Σταθερή ακολουθία</h4><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (c : ℝ) : Tendsto (fun _ : ℕ =&gt; c) atTop (𝓝 c) :=
+  tendsto_const_nhds</code></pre></div></div>
+<div class="example"><h4>Παράγωγος του $x^2$</h4><p>Η Mathlib έχει τον κανόνα $(x^n)'=nx^{n-1}$ ως <code>hasDerivAt_pow</code>· η <code>simpa</code> απλοποιεί το $2\cdot x^{2-1}$ σε $2x$.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (x : ℝ) : HasDerivAt (fun x =&gt; x ^ 2) (2 * x) x := by
+  simpa using hasDerivAt_pow 2 x</code></pre></div></div>
+<div class="example"><h4>Κανόνας σταθερού πολλαπλασίου</h4><p>Αν $f'(x_0)=c$ τότε $(3f)'(x_0)=3c$.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (f : ℝ → ℝ) (x₀ c : ℝ) (hf : HasDerivAt f c x₀) :
+    HasDerivAt (fun x =&gt; 3 * f x) (3 * c) x₀ :=
+  hf.const_mul 3</code></pre></div></div>
+<div class="example"><h4>Συνέχεια με μία τακτική</h4><p>Η <code>fun_prop</code> ξέρει ότι πολυώνυμα, $\sin$, $\cos$, $e^x$ κ.λπ. είναι συνεχείς και ότι αθροίσματα, γινόμενα και συνθέσεις τους είναι επίσης συνεχείς.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : ContinuousAt (fun x : ℝ =&gt; x ^ 2 + 1) 3 := by
+  fun_prop</code></pre></div></div>
+<div class="example"><h4>«Τελικά» (<code>∀ᶠ</code>)</h4><p>«Για όλα τα $n$ αρκετά μεγάλα, $n\ge10$».</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : ∀ᶠ n in atTop, (10 : ℕ) ≤ n :=
+  eventually_ge_atTop 10</code></pre></div></div>
+</section>
+<section id="s10"><h2>10. Ολοκληρωμένα παραδείγματα από το βιβλίο</h2>
+<p>Τέσσερις αποδείξεις του βιβλίου, ολόκληρες, με την ιδέα της απόδειξης στο χαρτί και την εξήγηση κάθε βήματος στον Lean.</p>
+<h3 id="s10a">(α) Δυνάμεις του $i$ (Κεφ. 0)</h3>
+
+<p>Στο Κεφάλαιο 0 αποδεικνύεται ότι οι δυνάμεις του $i$ είναι κυκλικές με περίοδο $4$:
+γράφουμε $n=4q+r$ με $0\le r&lt;4$, οπότε $i^n=(i^4)^q\,i^r=1^q\,i^r=i^r$. Αυτό είναι ολόκληρο το αρχείο σε Lean,
+όπως βρίσκεται στη σελίδα απόδειξης του βιβλίου:</p>
+<div class="code-card"><div class="code-top"><span>lean/ch00/dynameis-i.lean</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">-- Συνοδευτικό ψηφιακό υλικό του βιβλίου: Ματζάκος, Ν. (2026).
+-- Στοιχεία Γραμμικής Άλγεβρας, Διαφορικού &amp; Ολοκληρωτικού Λογισμού. NewTech Publications.
+-- Κεφάλαιο 0 · Δυνάμεις του i · ελέγχθηκε με Lean v4.37.0-rc1 και Mathlib (22/11/2026).
+
+import Mathlib
+
+namespace Κεφ0.DynameisI
+open Complex
+
+theorem pow_zero_I : I ^ 0 = 1 := pow_zero I
+
+theorem pow_one_I : I ^ 1 = I := pow_one I
+
+theorem pow_two_I : I ^ 2 = -1 := I_sq
+
+theorem pow_three_I : I ^ 3 = -I := by
+  rw [pow_succ, I_sq]
+  ring
+
+theorem pow_four_I : I ^ 4 = 1 := by
+  rw [pow_succ, pow_three_I]
+  rw [neg_mul, ← sq, I_sq, neg_neg]
+
+theorem pow_mod_four (n : ℕ) : I ^ n = I ^ (n % 4) := by
+  have h : n = 4 * (n / 4) + n % 4 := (Nat.div_add_mod n 4).symm
+  conv_lhs =&gt; rw [h]
+  rw [pow_add]
+  rw [pow_mul]
+  rw [pow_four_I]
+  rw [one_pow, one_mul]
+
+end Κεφ0.DynameisI</code></pre></div>
+<table class="cheat steps"><thead><tr><th>Θεώρημα</th><th>Πώς αποδεικνύεται</th></tr></thead><tbody>
+<tr><td><code>pow_zero_I</code>, <code>pow_one_I</code></td><td>$i^0=1$, $i^1=i$: άμεσα από τα γενικά θεωρήματα <code>pow_zero</code>, <code>pow_one</code> της Mathlib (χωρίς <code>by</code>: δίνεται κατευθείαν ο όρος-απόδειξη).</td></tr>
+<tr><td><code>pow_two_I</code></td><td>$i^2=-1$: είναι ακριβώς το θεώρημα <code>I_sq</code> της Mathlib, ο ορισμός της φανταστικής μονάδας.</td></tr>
+<tr><td><code>pow_three_I</code></td><td>$i^3=i^2\cdot i=-i$ (Ενότητες 3–4).</td></tr>
+<tr><td><code>pow_four_I</code></td><td>$i^4=i^3\cdot i=(-i)\cdot i=-(i\cdot i)=-i^2=-(-1)=1$· κάθε κρίκος είναι ένα όνομα μέσα στο <code>rw [...]</code>. Το σύμβολο <code>←</code> στο <code>← sq</code> γυρίζει το $i\cdot i$ σε $i^2$.</td></tr>
+<tr><td><code>pow_mod_four</code></td><td>Για κάθε $n\in\mathbb{N}$: $i^n=i^{n \bmod 4}$.
+<code>have h</code>: η ταυτότητα της διαίρεσης $n=4\,(n/4)+(n \bmod 4)$.
+<code>conv_lhs =&gt; rw [h]</code>: αντικαθιστά το $n$ <em>μόνο στο αριστερό μέλος</em>.
+Μετά: $i^{4q+r}=i^{4q}\,i^r=(i^4)^q\,i^r=1^q\,i^r=i^r$ (<code>pow_add</code>, <code>pow_mul</code>, <code>pow_four_I</code>, <code>one_pow</code>, <code>one_mul</code>).
+Η ίδια απόδειξη με το βιβλίο, γραμμένη με αυστηρότητα που ελέγχει ο υπολογιστής.</td></tr>
+</tbody></table>
+<a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9A%CE%B5%CF%86%CE%AC%CE%BB%CE%B1%CE%B9%CE%BF%200%20%C2%B7%20%CE%94%CF%85%CE%BD%CE%AC%CE%BC%CE%B5%CE%B9%CF%82%20%CF%84%CE%BF%CF%85%20i%20%C2%B7%20%CE%B5%CE%BB%CE%AD%CE%B3%CF%87%CE%B8%CE%B7%CE%BA%CE%B5%20%CE%BC%CE%B5%20Lean%20v4.37.0-rc1%20%CE%BA%CE%B1%CE%B9%20Mathlib%20%2822%2F11%2F2026%29.%0A%0Aimport%20Mathlib%0A%0Anamespace%20%CE%9A%CE%B5%CF%860.DynameisI%0Aopen%20Complex%0A%0Atheorem%20pow_zero_I%20%3A%20I%20%5E%200%20%3D%201%20%3A%3D%20pow_zero%20I%0A%0Atheorem%20pow_one_I%20%3A%20I%20%5E%201%20%3D%20I%20%3A%3D%20pow_one%20I%0A%0Atheorem%20pow_two_I%20%3A%20I%20%5E%202%20%3D%20-1%20%3A%3D%20I_sq%0A%0Atheorem%20pow_three_I%20%3A%20I%20%5E%203%20%3D%20-I%20%3A%3D%20by%0A%20%20rw%20%5Bpow_succ%2C%20I_sq%5D%0A%20%20ring%0A%0Atheorem%20pow_four_I%20%3A%20I%20%5E%204%20%3D%201%20%3A%3D%20by%0A%20%20rw%20%5Bpow_succ%2C%20pow_three_I%5D%0A%20%20rw%20%5Bneg_mul%2C%20%E2%86%90%20sq%2C%20I_sq%2C%20neg_neg%5D%0A%0Atheorem%20pow_mod_four%20%28n%20%3A%20%E2%84%95%29%20%3A%20I%20%5E%20n%20%3D%20I%20%5E%20%28n%20%25%204%29%20%3A%3D%20by%0A%20%20have%20h%20%3A%20n%20%3D%204%20%2A%20%28n%20%2F%204%29%20%2B%20n%20%25%204%20%3A%3D%20%28Nat.div_add_mod%20n%204%29.symm%0A%20%20conv_lhs%20%3D%3E%20rw%20%5Bh%5D%0A%20%20rw%20%5Bpow_add%5D%0A%20%20rw%20%5Bpow_mul%5D%0A%20%20rw%20%5Bpow_four_I%5D%0A%20%20rw%20%5Bone_pow%2C%20one_mul%5D%0A%0Aend%20%CE%9A%CE%B5%CF%860.DynameisI%0A" target="_blank" rel="noopener">Άνοιξέ το στον Lean</a>
+<a class="btn" style="background:var(--blue)" href="../../prompts/ch00/proof-dynameis-i.html#lean">Η σελίδα της απόδειξης</a>
+
+<h3 id="s10b">(β) Δομή λύσεων μη ομογενούς συστήματος (Κεφ. 3)</h3><div class="book"><strong>Η απόδειξη στο βιβλίο, σε συντομία.</strong> Αν $\mathbf{x}_p$ είναι μια λύση του $A\mathbf{x}=\mathbf{b}$, τότε το $\mathbf{x}$ είναι λύση αν και μόνο αν
+$\mathbf{x}=\mathbf{x}_p+\mathbf{x}_h$ με $A\mathbf{x}_h=\mathbf{0}$. ($\Rightarrow$) Παίρνουμε $\mathbf{x}_h=\mathbf{x}-\mathbf{x}_p$:
+$A\mathbf{x}_h=A\mathbf{x}-A\mathbf{x}_p=\mathbf{b}-\mathbf{b}=\mathbf{0}$. ($\Leftarrow$) $A(\mathbf{x}_p+\mathbf{x}_h)=\mathbf{b}+\mathbf{0}=\mathbf{b}$.</div><details><summary>Ο κώδικας σε Lean</summary><div class="code-card"><div class="code-top"><span>lean/domi-lyseon.lean</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">-- Συνοδευτικό ψηφιακό υλικό του βιβλίου: Ματζάκος, Ν. (2026).
+-- Στοιχεία Γραμμικής Άλγεβρας, Διαφορικού &amp; Ολοκληρωτικού Λογισμού. NewTech Publications.
+-- Κεφάλαιο 3 · Δομή Λύσεων Μη Ομογενούς Συστήματος · ελέγχθηκε με Lean v4.37.0-rc1 και Mathlib (22/11/2026).
+
+import Mathlib
+
+namespace Κεφ3.DomiLyseon
+open Matrix
+
+variable {m n : ℕ}
+
+theorem general_solution (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) (xp : Fin n → ℝ)
+    (hp : A *ᵥ xp = b) (x : Fin n → ℝ) :
+    A *ᵥ x = b ↔ ∃ xh, A *ᵥ xh = 0 ∧ x = xp + xh := by
+  constructor
+  · intro hx
+    refine ⟨x - xp, ?_, ?_⟩
+    · rw [mulVec_sub, hx, hp, sub_self]
+    · abel
+  · rintro ⟨xh, hh, rfl⟩
+    rw [mulVec_add, hp, hh, add_zero]
+
+theorem difference (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) (x y : Fin n → ℝ)
+    (hx : A *ᵥ x = b) (hy : A *ᵥ y = b) : A *ᵥ (x - y) = 0 := by
+  rw [mulVec_sub, hx, hy, sub_self]
+
+end Κεφ3.DomiLyseon</code></pre></div></details><table class="cheat steps"><thead><tr><th>Βήμα</th><th>Τι κάνει</th></tr></thead><tbody><tr><td><code>theorem general_solution … : A *ᵥ x = b ↔ ∃ xh, …</code></td><td>Η διατύπωση: «$A\mathbf{x}=\mathbf{b}$ αν και μόνο αν υπάρχει $\mathbf{x}_h$ με $A\mathbf{x}_h=\mathbf{0}$ και $\mathbf{x}=\mathbf{x}_p+\mathbf{x}_h$». Η υπόθεση <code>hp</code> λέει ότι το $\mathbf{x}_p$ είναι λύση.</td></tr><tr><td><code>constructor</code></td><td>Ισοδυναμία: δύο κατευθύνσεις (Ενότητα 5).</td></tr><tr><td><code>intro hx</code></td><td>($\Rightarrow$) Έστω ότι $A\mathbf{x}=\mathbf{b}$.</td></tr><tr><td><code>refine ⟨x - xp, ?_, ?_⟩</code></td><td>Το ζητούμενο $\mathbf{x}_h$ είναι το $\mathbf{x}-\mathbf{x}_p$· μένουν δύο στόχοι: $A(\mathbf{x}-\mathbf{x}_p)=\mathbf{0}$ και $\mathbf{x}=\mathbf{x}_p+(\mathbf{x}-\mathbf{x}_p)$.</td></tr><tr><td><code>rw [mulVec_sub, hx, hp, sub_self]</code></td><td>$A(\mathbf{x}-\mathbf{x}_p)=A\mathbf{x}-A\mathbf{x}_p=\mathbf{b}-\mathbf{b}=\mathbf{0}$.</td></tr><tr><td><code>abel</code></td><td>Το $\mathbf{x}=\mathbf{x}_p+(\mathbf{x}-\mathbf{x}_p)$ είναι ταυτότητα πρόσθεσης διανυσμάτων.</td></tr><tr><td><code>rintro ⟨xh, hh, rfl⟩</code></td><td>($\Leftarrow$) Έστω $\mathbf{x}_h$ με $A\mathbf{x}_h=\mathbf{0}$ και $\mathbf{x}=\mathbf{x}_p+\mathbf{x}_h$· το <code>rfl</code> αντικαθιστά αμέσως το $\mathbf{x}$ με $\mathbf{x}_p+\mathbf{x}_h$.</td></tr><tr><td><code>rw [mulVec_add, hp, hh, add_zero]</code></td><td>$A(\mathbf{x}_p+\mathbf{x}_h)=A\mathbf{x}_p+A\mathbf{x}_h=\mathbf{b}+\mathbf{0}=\mathbf{b}$.</td></tr><tr><td><code>theorem difference …</code></td><td>Δεύτερο θεώρημα του αρχείου: η διαφορά δύο λύσεων είναι λύση του ομογενούς, με την ίδια αλυσίδα <code>rw</code>.</td></tr></tbody></table><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9A%CE%B5%CF%86%CE%AC%CE%BB%CE%B1%CE%B9%CE%BF%203%20%C2%B7%20%CE%94%CE%BF%CE%BC%CE%AE%20%CE%9B%CF%8D%CF%83%CE%B5%CF%89%CE%BD%20%CE%9C%CE%B7%20%CE%9F%CE%BC%CE%BF%CE%B3%CE%B5%CE%BD%CE%BF%CF%8D%CF%82%20%CE%A3%CF%85%CF%83%CF%84%CE%AE%CE%BC%CE%B1%CF%84%CE%BF%CF%82%20%C2%B7%20%CE%B5%CE%BB%CE%AD%CE%B3%CF%87%CE%B8%CE%B7%CE%BA%CE%B5%20%CE%BC%CE%B5%20Lean%20v4.37.0-rc1%20%CE%BA%CE%B1%CE%B9%20Mathlib%20%2822%2F11%2F2026%29.%0A%0Aimport%20Mathlib%0A%0Anamespace%20%CE%9A%CE%B5%CF%863.DomiLyseon%0Aopen%20Matrix%0A%0Avariable%20%7Bm%20n%20%3A%20%E2%84%95%7D%0A%0Atheorem%20general_solution%20%28A%20%3A%20Matrix%20%28Fin%20m%29%20%28Fin%20n%29%20%E2%84%9D%29%20%28b%20%3A%20Fin%20m%20%E2%86%92%20%E2%84%9D%29%20%28xp%20%3A%20Fin%20n%20%E2%86%92%20%E2%84%9D%29%0A%20%20%20%20%28hp%20%3A%20A%20%2A%E1%B5%A5%20xp%20%3D%20b%29%20%28x%20%3A%20Fin%20n%20%E2%86%92%20%E2%84%9D%29%20%3A%0A%20%20%20%20A%20%2A%E1%B5%A5%20x%20%3D%20b%20%E2%86%94%20%E2%88%83%20xh%2C%20A%20%2A%E1%B5%A5%20xh%20%3D%200%20%E2%88%A7%20x%20%3D%20xp%20%2B%20xh%20%3A%3D%20by%0A%20%20constructor%0A%20%20%C2%B7%20intro%20hx%0A%20%20%20%20refine%20%E2%9F%A8x%20-%20xp%2C%20%3F_%2C%20%3F_%E2%9F%A9%0A%20%20%20%20%C2%B7%20rw%20%5BmulVec_sub%2C%20hx%2C%20hp%2C%20sub_self%5D%0A%20%20%20%20%C2%B7%20abel%0A%20%20%C2%B7%20rintro%20%E2%9F%A8xh%2C%20hh%2C%20rfl%E2%9F%A9%0A%20%20%20%20rw%20%5BmulVec_add%2C%20hp%2C%20hh%2C%20add_zero%5D%0A%0Atheorem%20difference%20%28A%20%3A%20Matrix%20%28Fin%20m%29%20%28Fin%20n%29%20%E2%84%9D%29%20%28b%20%3A%20Fin%20m%20%E2%86%92%20%E2%84%9D%29%20%28x%20y%20%3A%20Fin%20n%20%E2%86%92%20%E2%84%9D%29%0A%20%20%20%20%28hx%20%3A%20A%20%2A%E1%B5%A5%20x%20%3D%20b%29%20%28hy%20%3A%20A%20%2A%E1%B5%A5%20y%20%3D%20b%29%20%3A%20A%20%2A%E1%B5%A5%20%28x%20-%20y%29%20%3D%200%20%3A%3D%20by%0A%20%20rw%20%5BmulVec_sub%2C%20hx%2C%20hy%2C%20sub_self%5D%0A%0Aend%20%CE%9A%CE%B5%CF%863.DomiLyseon%0A" target="_blank" rel="noopener">Άνοιξέ το στον Lean</a><a class="btn" style="background:var(--blue)" href="../../prompts/ch03/proof-domi-lyseon.html#lean">Η σελίδα της απόδειξης</a>
+<h3 id="s10c">(γ) Κριτήριο παρεμβολής με $\varepsilon$–$\delta$ (Κεφ. 9)</h3><div class="book"><strong>Η απόδειξη στο βιβλίο, σε συντομία.</strong> Αν $h(x)\le f(x)\le g(x)$ κοντά στο $x_0$ και $h,g\to L$, τότε $f\to L$. Δοθέντος $\varepsilon&gt;0$, παίρνουμε τα $\delta_1$, $\delta_2$
+για τις $h$, $g$ και $\delta=\min(\delta_0,\delta_1,\delta_2)$· τότε $L-\varepsilon&lt;h(x)\le f(x)\le g(x)&lt;L+\varepsilon$.
+Εδώ ο ορισμός του ορίου γράφεται <strong>ακριβώς όπως στο βιβλίο</strong> (<code>HasLim</code>) και στο τέλος δίνεται και η μορφή της Mathlib.</div><details><summary>Ο κώδικας σε Lean</summary><div class="code-card"><div class="code-top"><span>lean/squeeze-theorem.lean</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">-- Συνοδευτικό ψηφιακό υλικό του βιβλίου: Ματζάκος, Ν. (2026).
+-- Στοιχεία Γραμμικής Άλγεβρας, Διαφορικού &amp; Ολοκληρωτικού Λογισμού. NewTech Publications.
+-- Κεφάλαιο 9 · Κριτήριο Παρεμβολής (Squeeze Theorem) · ελέγχθηκε με Lean v4.37.0-rc1 και Mathlib (22/11/2026).
+
+import Mathlib
+
+namespace Κεφ9.Parembolh
+open Filter Topology
+
+-- ο ορισμός του βιβλίου: lim_{x→x₀} f(x) = L
+def HasLim (f : ℝ → ℝ) (x₀ L : ℝ) : Prop :=
+  ∀ ε &gt; 0, ∃ δ &gt; 0, ∀ x, 0 &lt; |x - x₀| → |x - x₀| &lt; δ → |f x - L| &lt; ε
+
+theorem squeeze (f g h : ℝ → ℝ) (x₀ L δ₀ : ℝ) (hδ₀ : 0 &lt; δ₀)
+    (hle : ∀ x, 0 &lt; |x - x₀| → |x - x₀| &lt; δ₀ → h x ≤ f x ∧ f x ≤ g x)
+    (hh : HasLim h x₀ L) (hg : HasLim g x₀ L) : HasLim f x₀ L := by
+  intro ε hε
+  obtain ⟨δ₁, hδ₁, h₁⟩ := hh ε hε
+  obtain ⟨δ₂, hδ₂, h₂⟩ := hg ε hε
+  refine ⟨min δ₀ (min δ₁ δ₂), lt_min hδ₀ (lt_min hδ₁ hδ₂), ?_⟩
+  intro x hx hxδ
+  have hx₀ : |x - x₀| &lt; δ₀ := lt_of_lt_of_le hxδ (min_le_left _ _)
+  have hx₁ : |x - x₀| &lt; δ₁ := lt_of_lt_of_le hxδ ((min_le_right _ _).trans (min_le_left _ _))
+  have hx₂ : |x - x₀| &lt; δ₂ := lt_of_lt_of_le hxδ ((min_le_right _ _).trans (min_le_right _ _))
+  obtain ⟨hhf, hfg⟩ := hle x hx hx₀
+  have ha := h₁ x hx hx₁
+  have hb := h₂ x hx hx₂
+  rw [abs_sub_lt_iff] at ha hb ⊢
+  constructor
+  · linarith [hb.1]
+  · linarith [ha.2]
+
+theorem lim_of_bound (f : ℝ → ℝ) (x₀ L : ℝ) (hb : ∀ x, |f x - L| ≤ |x - x₀|) :
+    HasLim f x₀ L := by
+  intro ε hε
+  refine ⟨ε, hε, ?_⟩
+  intro x _ hxδ
+  exact lt_of_le_of_lt (hb x) hxδ
+
+theorem squeeze_mathlib (f g h : ℝ → ℝ) (x₀ L : ℝ) (hh : Tendsto h (𝓝[≠] x₀) (𝓝 L))
+    (hg : Tendsto g (𝓝[≠] x₀) (𝓝 L)) (hhf : ∀ᶠ x in 𝓝[≠] x₀, h x ≤ f x)
+    (hfg : ∀ᶠ x in 𝓝[≠] x₀, f x ≤ g x) : Tendsto f (𝓝[≠] x₀) (𝓝 L) :=
+  tendsto_of_tendsto_of_tendsto_of_le_of_le&#x27; hh hg hhf hfg
+
+end Κεφ9.Parembolh</code></pre></div></details><table class="cheat steps"><thead><tr><th>Βήμα</th><th>Τι κάνει</th></tr></thead><tbody><tr><td><code>def HasLim …</code></td><td>Ο ορισμός $\varepsilon$–$\delta$ του βιβλίου, λέξη προς λέξη: $\forall\varepsilon&gt;0\ \exists\delta&gt;0\ \forall x\ (0&lt;|x-x_0|&lt;\delta\Rightarrow|f(x)-L|&lt;\varepsilon)$.</td></tr><tr><td><code>intro ε hε</code></td><td>«Έστω $\varepsilon&gt;0$.»</td></tr><tr><td><code>obtain ⟨δ₁, hδ₁, h₁⟩ := hh ε hε</code></td><td>Από τον ορισμό για την $h$: υπάρχει $\delta_1$. Ομοίως $\delta_2$ για τη $g$.</td></tr><tr><td><code>refine ⟨min δ₀ (min δ₁ δ₂), …, ?_⟩</code></td><td>Διαλέγουμε $\delta=\min(\delta_0,\delta_1,\delta_2)$, που είναι θετικό (<code>lt_min</code>).</td></tr><tr><td><code>have hx₀ … hx₁ … hx₂</code></td><td>Από $|x-x_0|&lt;\delta$ προκύπτει $|x-x_0|&lt;\delta_0$, $&lt;\delta_1$ και $&lt;\delta_2$.</td></tr><tr><td><code>rw [abs_sub_lt_iff] at ha hb ⊢</code></td><td>Το $|u-L|&lt;\varepsilon$ ξαναγράφεται ως δύο ανισότητες, στις υποθέσεις και στον στόχο (<code>⊢</code>).</td></tr><tr><td><code>constructor · linarith … · linarith …</code></td><td>Οι δύο μισές ανισότητες βγαίνουν γραμμικά από την αλυσίδα $h\le f\le g$.</td></tr><tr><td><code>theorem squeeze_mathlib …</code></td><td>Η ίδια πρόταση με <code>Tendsto</code> και <code>∀ᶠ</code> (Ενότητα 9): στη Mathlib είναι έτοιμο θεώρημα.</td></tr></tbody></table><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9A%CE%B5%CF%86%CE%AC%CE%BB%CE%B1%CE%B9%CE%BF%209%20%C2%B7%20%CE%9A%CF%81%CE%B9%CF%84%CE%AE%CF%81%CE%B9%CE%BF%20%CE%A0%CE%B1%CF%81%CE%B5%CE%BC%CE%B2%CE%BF%CE%BB%CE%AE%CF%82%20%28Squeeze%20Theorem%29%20%C2%B7%20%CE%B5%CE%BB%CE%AD%CE%B3%CF%87%CE%B8%CE%B7%CE%BA%CE%B5%20%CE%BC%CE%B5%20Lean%20v4.37.0-rc1%20%CE%BA%CE%B1%CE%B9%20Mathlib%20%2822%2F11%2F2026%29.%0A%0Aimport%20Mathlib%0A%0Anamespace%20%CE%9A%CE%B5%CF%869.Parembolh%0Aopen%20Filter%20Topology%0A%0A--%20%CE%BF%20%CE%BF%CF%81%CE%B9%CF%83%CE%BC%CF%8C%CF%82%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20lim_%7Bx%E2%86%92x%E2%82%80%7D%20f%28x%29%20%3D%20L%0Adef%20HasLim%20%28f%20%3A%20%E2%84%9D%20%E2%86%92%20%E2%84%9D%29%20%28x%E2%82%80%20L%20%3A%20%E2%84%9D%29%20%3A%20Prop%20%3A%3D%0A%20%20%E2%88%80%20%CE%B5%20%3E%200%2C%20%E2%88%83%20%CE%B4%20%3E%200%2C%20%E2%88%80%20x%2C%200%20%3C%20%7Cx%20-%20x%E2%82%80%7C%20%E2%86%92%20%7Cx%20-%20x%E2%82%80%7C%20%3C%20%CE%B4%20%E2%86%92%20%7Cf%20x%20-%20L%7C%20%3C%20%CE%B5%0A%0Atheorem%20squeeze%20%28f%20g%20h%20%3A%20%E2%84%9D%20%E2%86%92%20%E2%84%9D%29%20%28x%E2%82%80%20L%20%CE%B4%E2%82%80%20%3A%20%E2%84%9D%29%20%28h%CE%B4%E2%82%80%20%3A%200%20%3C%20%CE%B4%E2%82%80%29%0A%20%20%20%20%28hle%20%3A%20%E2%88%80%20x%2C%200%20%3C%20%7Cx%20-%20x%E2%82%80%7C%20%E2%86%92%20%7Cx%20-%20x%E2%82%80%7C%20%3C%20%CE%B4%E2%82%80%20%E2%86%92%20h%20x%20%E2%89%A4%20f%20x%20%E2%88%A7%20f%20x%20%E2%89%A4%20g%20x%29%0A%20%20%20%20%28hh%20%3A%20HasLim%20h%20x%E2%82%80%20L%29%20%28hg%20%3A%20HasLim%20g%20x%E2%82%80%20L%29%20%3A%20HasLim%20f%20x%E2%82%80%20L%20%3A%3D%20by%0A%20%20intro%20%CE%B5%20h%CE%B5%0A%20%20obtain%20%E2%9F%A8%CE%B4%E2%82%81%2C%20h%CE%B4%E2%82%81%2C%20h%E2%82%81%E2%9F%A9%20%3A%3D%20hh%20%CE%B5%20h%CE%B5%0A%20%20obtain%20%E2%9F%A8%CE%B4%E2%82%82%2C%20h%CE%B4%E2%82%82%2C%20h%E2%82%82%E2%9F%A9%20%3A%3D%20hg%20%CE%B5%20h%CE%B5%0A%20%20refine%20%E2%9F%A8min%20%CE%B4%E2%82%80%20%28min%20%CE%B4%E2%82%81%20%CE%B4%E2%82%82%29%2C%20lt_min%20h%CE%B4%E2%82%80%20%28lt_min%20h%CE%B4%E2%82%81%20h%CE%B4%E2%82%82%29%2C%20%3F_%E2%9F%A9%0A%20%20intro%20x%20hx%20hx%CE%B4%0A%20%20have%20hx%E2%82%80%20%3A%20%7Cx%20-%20x%E2%82%80%7C%20%3C%20%CE%B4%E2%82%80%20%3A%3D%20lt_of_lt_of_le%20hx%CE%B4%20%28min_le_left%20_%20_%29%0A%20%20have%20hx%E2%82%81%20%3A%20%7Cx%20-%20x%E2%82%80%7C%20%3C%20%CE%B4%E2%82%81%20%3A%3D%20lt_of_lt_of_le%20hx%CE%B4%20%28%28min_le_right%20_%20_%29.trans%20%28min_le_left%20_%20_%29%29%0A%20%20have%20hx%E2%82%82%20%3A%20%7Cx%20-%20x%E2%82%80%7C%20%3C%20%CE%B4%E2%82%82%20%3A%3D%20lt_of_lt_of_le%20hx%CE%B4%20%28%28min_le_right%20_%20_%29.trans%20%28min_le_right%20_%20_%29%29%0A%20%20obtain%20%E2%9F%A8hhf%2C%20hfg%E2%9F%A9%20%3A%3D%20hle%20x%20hx%20hx%E2%82%80%0A%20%20have%20ha%20%3A%3D%20h%E2%82%81%20x%20hx%20hx%E2%82%81%0A%20%20have%20hb%20%3A%3D%20h%E2%82%82%20x%20hx%20hx%E2%82%82%0A%20%20rw%20%5Babs_sub_lt_iff%5D%20at%20ha%20hb%20%E2%8A%A2%0A%20%20constructor%0A%20%20%C2%B7%20linarith%20%5Bhb.1%5D%0A%20%20%C2%B7%20linarith%20%5Bha.2%5D%0A%0Atheorem%20lim_of_bound%20%28f%20%3A%20%E2%84%9D%20%E2%86%92%20%E2%84%9D%29%20%28x%E2%82%80%20L%20%3A%20%E2%84%9D%29%20%28hb%20%3A%20%E2%88%80%20x%2C%20%7Cf%20x%20-%20L%7C%20%E2%89%A4%20%7Cx%20-%20x%E2%82%80%7C%29%20%3A%0A%20%20%20%20HasLim%20f%20x%E2%82%80%20L%20%3A%3D%20by%0A%20%20intro%20%CE%B5%20h%CE%B5%0A%20%20refine%20%E2%9F%A8%CE%B5%2C%20h%CE%B5%2C%20%3F_%E2%9F%A9%0A%20%20intro%20x%20_%20hx%CE%B4%0A%20%20exact%20lt_of_le_of_lt%20%28hb%20x%29%20hx%CE%B4%0A%0Atheorem%20squeeze_mathlib%20%28f%20g%20h%20%3A%20%E2%84%9D%20%E2%86%92%20%E2%84%9D%29%20%28x%E2%82%80%20L%20%3A%20%E2%84%9D%29%20%28hh%20%3A%20Tendsto%20h%20%28%F0%9D%93%9D%5B%E2%89%A0%5D%20x%E2%82%80%29%20%28%F0%9D%93%9D%20L%29%29%0A%20%20%20%20%28hg%20%3A%20Tendsto%20g%20%28%F0%9D%93%9D%5B%E2%89%A0%5D%20x%E2%82%80%29%20%28%F0%9D%93%9D%20L%29%29%20%28hhf%20%3A%20%E2%88%80%E1%B6%A0%20x%20in%20%F0%9D%93%9D%5B%E2%89%A0%5D%20x%E2%82%80%2C%20h%20x%20%E2%89%A4%20f%20x%29%0A%20%20%20%20%28hfg%20%3A%20%E2%88%80%E1%B6%A0%20x%20in%20%F0%9D%93%9D%5B%E2%89%A0%5D%20x%E2%82%80%2C%20f%20x%20%E2%89%A4%20g%20x%29%20%3A%20Tendsto%20f%20%28%F0%9D%93%9D%5B%E2%89%A0%5D%20x%E2%82%80%29%20%28%F0%9D%93%9D%20L%29%20%3A%3D%0A%20%20tendsto_of_tendsto_of_tendsto_of_le_of_le%27%20hh%20hg%20hhf%20hfg%0A%0Aend%20%CE%9A%CE%B5%CF%869.Parembolh%0A" target="_blank" rel="noopener">Άνοιξέ το στον Lean</a><a class="btn" style="background:var(--blue)" href="../../prompts/ch09/proof-squeeze-theorem.html#lean">Η σελίδα της απόδειξης</a>
+<h3 id="s10d">(δ) Αναγκαία συνθήκη σύγκλισης σειράς (Κεφ. 19)</h3><div class="book"><strong>Η απόδειξη στο βιβλίο, σε συντομία.</strong> Αν η σειρά $\sum a_n$ συγκλίνει, δηλαδή $S_N=\sum_{n&lt;N}a_n\to S$, τότε $a_n\to0$. Πράγματι $a_N=S_{N+1}-S_N$ και
+και οι δύο ακολουθίες τείνουν στο $S$, άρα $a_N\to S-S=0$. Το αντίστροφο δεν ισχύει (αρμονική σειρά).</div><details><summary>Ο κώδικας σε Lean</summary><div class="code-card"><div class="code-top"><span>lean/necessary-condition.lean</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">-- Συνοδευτικό ψηφιακό υλικό του βιβλίου: Ματζάκος, Ν. (2026).
+-- Στοιχεία Γραμμικής Άλγεβρας, Διαφορικού &amp; Ολοκληρωτικού Λογισμού. NewTech Publications.
+-- Κεφάλαιο 19 · Αναγκαία Συνθήκη Σύγκλισης · ελέγχθηκε με Lean v4.37.0-rc1 και Mathlib (23/11/2026).
+
+import Mathlib
+
+namespace Κεφ19.AnagkaiaSynthiki
+open Filter Topology
+
+-- αν τα μερικά αθροίσματα S_N συγκλίνουν, τότε a n → 0
+theorem necessary (a : ℕ → ℝ) (S : ℝ)
+    (h : Tendsto (fun N =&gt; ∑ n ∈ Finset.range N, a n) atTop (𝓝 S)) :
+    Tendsto a atTop (𝓝 0) := by
+  -- και η ακολουθία S_{N+1} τείνει στο S
+  have h1 : Tendsto (fun N =&gt; ∑ n ∈ Finset.range (N + 1), a n) atTop (𝓝 S) :=
+    h.comp (tendsto_add_atTop_nat 1)
+  -- a_N = S_{N+1} - S_N
+  have h2 : (fun N =&gt; ∑ n ∈ Finset.range (N + 1), a n - ∑ n ∈ Finset.range N, a n) = a := by
+    funext N
+    rw [Finset.sum_range_succ]
+    ring
+  -- άρα a_N → S - S = 0
+  have h3 := h1.sub h
+  rw [h2, sub_self] at h3
+  exact h3
+
+-- το αντίστροφο δεν ισχύει: 1/(n+1) → 0, αλλά η αρμονική σειρά αποκλίνει
+theorem harmonic :
+    Tendsto (fun n : ℕ =&gt; 1 / ((n : ℝ) + 1)) atTop (𝓝 0) ∧
+      Tendsto (fun N =&gt; ∑ n ∈ Finset.range N, 1 / ((n : ℝ) + 1)) atTop atTop :=
+  ⟨tendsto_one_div_add_atTop_nhds_zero_nat, Real.tendsto_sum_range_one_div_nat_succ_atTop⟩
+
+theorem diverges_of_not_tendsto (a : ℕ → ℝ) (h : ¬ Tendsto a atTop (𝓝 0)) :
+    ¬ ∃ S, Tendsto (fun N =&gt; ∑ n ∈ Finset.range N, a n) atTop (𝓝 S) := by
+  rintro ⟨S, hS⟩
+  exact h (necessary a S hS)
+
+end Κεφ19.AnagkaiaSynthiki</code></pre></div></details><table class="cheat steps"><thead><tr><th>Βήμα</th><th>Τι κάνει</th></tr></thead><tbody><tr><td><code>theorem necessary … (h : Tendsto (fun N =&gt; ∑ n ∈ Finset.range N, a n) atTop (𝓝 S))</code></td><td>Η υπόθεση: τα μερικά αθροίσματα $S_N=\sum_{n=0}^{N-1}a_n$ τείνουν στο $S$.</td></tr><tr><td><code>have h1 := h.comp (tendsto_add_atTop_nat 1)</code></td><td>Και η μετατοπισμένη ακολουθία $S_{N+1}$ τείνει στο $S$ (σύνθεση με $N\mapsto N+1$).</td></tr><tr><td><code>have h2 : … = a</code></td><td>$S_{N+1}-S_N=a_N$: με <code>funext</code> για κάθε $N$, <code>Finset.sum_range_succ</code> (το τελευταίο άθροισμα έχει έναν όρο παραπάνω) και <code>ring</code>.</td></tr><tr><td><code>have h3 := h1.sub h</code></td><td>Όριο διαφοράς: $S_{N+1}-S_N\to S-S$.</td></tr><tr><td><code>rw [h2, sub_self] at h3</code></td><td>Η <code>h3</code> γίνεται «$a_N\to0$», που είναι ακριβώς ο στόχος.</td></tr><tr><td><code>theorem harmonic …</code></td><td>Αντιπαράδειγμα: $\frac1{n+1}\to0$, αλλά τα μερικά αθροίσματα της αρμονικής τείνουν στο $+\infty$ (<code>atTop</code>).</td></tr><tr><td><code>theorem diverges_of_not_tendsto …</code></td><td>Η μορφή που χρησιμοποιούμε στις ασκήσεις: αν $a_n\not\to0$, η σειρά αποκλίνει.</td></tr></tbody></table><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9A%CE%B5%CF%86%CE%AC%CE%BB%CE%B1%CE%B9%CE%BF%2019%20%C2%B7%20%CE%91%CE%BD%CE%B1%CE%B3%CE%BA%CE%B1%CE%AF%CE%B1%20%CE%A3%CF%85%CE%BD%CE%B8%CE%AE%CE%BA%CE%B7%20%CE%A3%CF%8D%CE%B3%CE%BA%CE%BB%CE%B9%CF%83%CE%B7%CF%82%20%C2%B7%20%CE%B5%CE%BB%CE%AD%CE%B3%CF%87%CE%B8%CE%B7%CE%BA%CE%B5%20%CE%BC%CE%B5%20Lean%20v4.37.0-rc1%20%CE%BA%CE%B1%CE%B9%20Mathlib%20%2823%2F11%2F2026%29.%0A%0Aimport%20Mathlib%0A%0Anamespace%20%CE%9A%CE%B5%CF%8619.AnagkaiaSynthiki%0Aopen%20Filter%20Topology%0A%0A--%20%CE%B1%CE%BD%20%CF%84%CE%B1%20%CE%BC%CE%B5%CF%81%CE%B9%CE%BA%CE%AC%20%CE%B1%CE%B8%CF%81%CE%BF%CE%AF%CF%83%CE%BC%CE%B1%CF%84%CE%B1%20S_N%20%CF%83%CF%85%CE%B3%CE%BA%CE%BB%CE%AF%CE%BD%CE%BF%CF%85%CE%BD%2C%20%CF%84%CF%8C%CF%84%CE%B5%20a%20n%20%E2%86%92%200%0Atheorem%20necessary%20%28a%20%3A%20%E2%84%95%20%E2%86%92%20%E2%84%9D%29%20%28S%20%3A%20%E2%84%9D%29%0A%20%20%20%20%28h%20%3A%20Tendsto%20%28fun%20N%20%3D%3E%20%E2%88%91%20n%20%E2%88%88%20Finset.range%20N%2C%20a%20n%29%20atTop%20%28%F0%9D%93%9D%20S%29%29%20%3A%0A%20%20%20%20Tendsto%20a%20atTop%20%28%F0%9D%93%9D%200%29%20%3A%3D%20by%0A%20%20--%20%CE%BA%CE%B1%CE%B9%20%CE%B7%20%CE%B1%CE%BA%CE%BF%CE%BB%CE%BF%CF%85%CE%B8%CE%AF%CE%B1%20S_%7BN%2B1%7D%20%CF%84%CE%B5%CE%AF%CE%BD%CE%B5%CE%B9%20%CF%83%CF%84%CE%BF%20S%0A%20%20have%20h1%20%3A%20Tendsto%20%28fun%20N%20%3D%3E%20%E2%88%91%20n%20%E2%88%88%20Finset.range%20%28N%20%2B%201%29%2C%20a%20n%29%20atTop%20%28%F0%9D%93%9D%20S%29%20%3A%3D%0A%20%20%20%20h.comp%20%28tendsto_add_atTop_nat%201%29%0A%20%20--%20a_N%20%3D%20S_%7BN%2B1%7D%20-%20S_N%0A%20%20have%20h2%20%3A%20%28fun%20N%20%3D%3E%20%E2%88%91%20n%20%E2%88%88%20Finset.range%20%28N%20%2B%201%29%2C%20a%20n%20-%20%E2%88%91%20n%20%E2%88%88%20Finset.range%20N%2C%20a%20n%29%20%3D%20a%20%3A%3D%20by%0A%20%20%20%20funext%20N%0A%20%20%20%20rw%20%5BFinset.sum_range_succ%5D%0A%20%20%20%20ring%0A%20%20--%20%CE%AC%CF%81%CE%B1%20a_N%20%E2%86%92%20S%20-%20S%20%3D%200%0A%20%20have%20h3%20%3A%3D%20h1.sub%20h%0A%20%20rw%20%5Bh2%2C%20sub_self%5D%20at%20h3%0A%20%20exact%20h3%0A%0A--%20%CF%84%CE%BF%20%CE%B1%CE%BD%CF%84%CE%AF%CF%83%CF%84%CF%81%CE%BF%CF%86%CE%BF%20%CE%B4%CE%B5%CE%BD%20%CE%B9%CF%83%CF%87%CF%8D%CE%B5%CE%B9%3A%201%2F%28n%2B1%29%20%E2%86%92%200%2C%20%CE%B1%CE%BB%CE%BB%CE%AC%20%CE%B7%20%CE%B1%CF%81%CE%BC%CE%BF%CE%BD%CE%B9%CE%BA%CE%AE%20%CF%83%CE%B5%CE%B9%CF%81%CE%AC%20%CE%B1%CF%80%CE%BF%CE%BA%CE%BB%CE%AF%CE%BD%CE%B5%CE%B9%0Atheorem%20harmonic%20%3A%0A%20%20%20%20Tendsto%20%28fun%20n%20%3A%20%E2%84%95%20%3D%3E%201%20%2F%20%28%28n%20%3A%20%E2%84%9D%29%20%2B%201%29%29%20atTop%20%28%F0%9D%93%9D%200%29%20%E2%88%A7%0A%20%20%20%20%20%20Tendsto%20%28fun%20N%20%3D%3E%20%E2%88%91%20n%20%E2%88%88%20Finset.range%20N%2C%201%20%2F%20%28%28n%20%3A%20%E2%84%9D%29%20%2B%201%29%29%20atTop%20atTop%20%3A%3D%0A%20%20%E2%9F%A8tendsto_one_div_add_atTop_nhds_zero_nat%2C%20Real.tendsto_sum_range_one_div_nat_succ_atTop%E2%9F%A9%0A%0Atheorem%20diverges_of_not_tendsto%20%28a%20%3A%20%E2%84%95%20%E2%86%92%20%E2%84%9D%29%20%28h%20%3A%20%C2%AC%20Tendsto%20a%20atTop%20%28%F0%9D%93%9D%200%29%29%20%3A%0A%20%20%20%20%C2%AC%20%E2%88%83%20S%2C%20Tendsto%20%28fun%20N%20%3D%3E%20%E2%88%91%20n%20%E2%88%88%20Finset.range%20N%2C%20a%20n%29%20atTop%20%28%F0%9D%93%9D%20S%29%20%3A%3D%20by%0A%20%20rintro%20%E2%9F%A8S%2C%20hS%E2%9F%A9%0A%20%20exact%20h%20%28necessary%20a%20S%20hS%29%0A%0Aend%20%CE%9A%CE%B5%CF%8619.AnagkaiaSynthiki%0A" target="_blank" rel="noopener">Άνοιξέ το στον Lean</a><a class="btn" style="background:var(--blue)" href="../../prompts/ch19/proof-necessary-condition.html#lean">Η σελίδα της απόδειξης</a>
+</section>
+<section id="s11"><h2>11. Παγίδες: εκεί που ο Lean διαφέρει από το χαρτί</h2>
+<p>Στο χαρτί κάποιες πράξεις «δεν ορίζονται». Ο Lean, για πρακτικούς λόγους, τους δίνει μια συμβατική τιμή, και γι' αυτό τα
+θεωρήματα κουβαλούν ρητά τις υποθέσεις που στο χαρτί εννοούνται (π.χ. <code>(h : A.det ≠ 0)</code> στον κανόνα Cramer).</p>
+<table class="cheat"><thead><tr><th>Στον Lean</th><th>Τι σημαίνει</th></tr></thead><tbody>
+<tr><td><code>(3 : ℕ) - 5 = 0</code></td><td>Στους φυσικούς δεν υπάρχουν αρνητικοί: η αφαίρεση «σταματά» στο $0$.</td></tr>
+<tr><td><code>(5 : ℕ) / 2 = 2</code></td><td>Στους φυσικούς η <code>/</code> είναι το πηλίκο της ευκλείδειας διαίρεσης· το υπόλοιπο είναι <code>5 % 2 = 1</code>.</td></tr>
+<tr><td><code>(5 : ℝ) / 2 = 2.5</code></td><td>Στους πραγματικούς η <code>/</code> είναι η κανονική διαίρεση. Γι' αυτό γράφουμε συχνά <code>(5 : ℝ)</code>.</td></tr>
+<tr><td><code>x / 0 = 0</code></td><td>Η διαίρεση με $0$ δίνει συμβατικά $0$· τα θεωρήματα για πηλίκα ζητούν <code>h : b ≠ 0</code>.</td></tr>
+<tr><td><code>Real.sqrt (-1) = 0</code></td><td>Ομοίως η ρίζα αρνητικού. Το ίδιο και <code>Real.log 0 = 0</code>.</td></tr>
+<tr><td><code>deriv (fun x => |x|) 0 = 0</code></td><td>Η <code>deriv</code> δίνει $0$ όπου η συνάρτηση <em>δεν</em> είναι παραγωγίσιμη! Γι' αυτό οι αποδείξεις μας χρησιμοποιούν το <code>HasDerivAt</code>, που περιέχει και την παραγωγισιμότητα.</td></tr>
+<tr><td><code>A 0 0</code></td><td>Το στοιχείο $a_{11}$: οι δείκτες ξεκινούν από το 0 (Ενότητα 8).</td></tr>
+</tbody></table>
+<p>Όλα τα παραπάνω είναι θεωρήματα που ο Lean δέχεται:</p>
+<div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : (3 : ℕ) - 5 = 0 := by norm_num
+
+example : (5 : ℕ) / 2 = 2 := by norm_num
+
+example : (5 : ℝ) / 2 = 2.5 := by norm_num
+
+example (x : ℝ) : x / 0 = 0 := div_zero x
+
+example : Real.sqrt (-1) = 0 :=
+  Real.sqrt_eq_zero_of_nonpos (by norm_num)
+
+example : deriv (fun x : ℝ =&gt; |x|) 0 = 0 :=
+  deriv_zero_of_not_differentiableAt not_differentiableAt_abs_zero</code></pre></div>
+<h3>Μετατροπές τύπου: ο ίδιος αριθμός σε άλλο σύνολο</h3>
+<p>Ο φυσικός $n$ και ο πραγματικός $n$ είναι για τον Lean διαφορετικά αντικείμενα. Η μετατροπή γράφεται <code>(n : ℝ)</code>
+και στο Infoview εμφανίζεται ως <code>↑n</code>. Μια ανισότητα στους φυσικούς μεταφέρεται στους πραγματικούς με <code>exact_mod_cast</code>
+(ή <code>push_cast</code>, <code>norm_cast</code>):</p>
+<div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (n : ℕ) (h : 2 ≤ n) : (2 : ℝ) ≤ n := by
+  exact_mod_cast h</code></pre></div>
+</section>
+<section id="s12"><h2>12. Πώς βρίσκω το θεώρημα που χρειάζομαι</h2>
+<h3>Ρωτήστε τον ίδιο τον Lean</h3>
+<table class="cheat"><tbody>
+<tr><td><code>exact?</code></td><td>Γράψτε το στη θέση της απόδειξης: ο Lean ψάχνει στη Mathlib ένα θεώρημα που κλείνει τον στόχο και το προτείνει
+(<em>Try this: exact …</em>). Ένα κλικ στην πρόταση την αντιγράφει στον κώδικα.</td></tr>
+<tr><td><code>apply?</code></td><td>Προτείνει θεωρήματα που ταιριάζουν με τον στόχο, ακόμη κι αν αφήνουν νέους στόχους.</td></tr>
+<tr><td><code>#check όνομα</code></td><td>Δείχνει τι ακριβώς λέει ένα θεώρημα.</td></tr>
+</tbody></table>
+<p>Για παράδειγμα, το <code>#check mul_le_mul_of_nonneg_left</code> δείχνει (απλοποιημένα):</p>
+<div class="goalbox">mul_le_mul_of_nonneg_left (hbc : b ≤ c) (ha : 0 ≤ a) : a * b ≤ a * c</div>
+<p>δηλαδή: «αν $b\le c$ και $0\le a$, τότε $ab\le ac$». Χρήση:</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (a b c : ℝ) (h : b ≤ c) (ha : 0 ≤ a) : a * b ≤ a * c :=
+  mul_le_mul_of_nonneg_left h ha</code></pre></div>
+<h3>Διαβάζοντας ένα όνομα της Mathlib</h3>
+<p>Τα ονόματα περιγράφουν τη διατύπωση, από αριστερά προς τα δεξιά: πρώτα το συμπέρασμα, μετά το <code>_of_</code> και οι υποθέσεις.</p>
+<table class="cheat"><thead><tr><th>Κομμάτι ονόματος</th><th>Σημαίνει</th><th>Κομμάτι ονόματος</th><th>Σημαίνει</th></tr></thead><tbody>
+<tr><td><code>add</code>, <code>sub</code>, <code>mul</code>, <code>div</code></td><td>$+$, $-$, $\cdot$, $/$</td><td><code>le</code>, <code>lt</code></td><td>$\le$, $&lt;$</td></tr>
+<tr><td><code>neg</code>, <code>inv</code>, <code>pow</code>, <code>sq</code></td><td>$-x$, $x^{-1}$, $x^n$, $x^2$</td><td><code>eq</code>, <code>ne</code></td><td>$=$, $\neq$</td></tr>
+<tr><td><code>zero</code>, <code>one</code>, <code>abs</code></td><td>$0$, $1$, $|x|$</td><td><code>pos</code>, <code>nonneg</code>, <code>neg</code></td><td>$&gt;0$, $\ge0$, $&lt;0$</td></tr>
+<tr><td><code>comm</code>, <code>assoc</code></td><td>αντιμεταθετική, προσεταιριστική</td><td><code>_iff</code></td><td>ισοδυναμία $\Leftrightarrow$</td></tr>
+<tr><td><code>_of_</code></td><td>«με υπόθεση…»</td><td><code>_left</code>, <code>_right</code></td><td>σε ποια πλευρά γίνεται η πράξη</td></tr>
+</tbody></table>
+<p>Έτσι <code>mul_nonneg</code> = «γινόμενο μη αρνητικό», <code>abs_mul</code> = «$|ab|=|a||b|$», <code>sq_nonneg</code> = «$x^2\ge0$»,
+<code>div_lt_iff₀</code> = «$a/c&lt;b\Leftrightarrow a&lt;bc$ (για $c&gt;0$)».</p>
+<h3>Μηχανές αναζήτησης</h3>
+<ul>
+<li><a href="https://leansearch.net" target="_blank" rel="noopener">leansearch.net</a>: αναζήτηση με φυσική γλώσσα (στα αγγλικά), π.χ. <em>product of nonnegative numbers is nonnegative</em>.</li>
+<li><a href="https://loogle.lean-lang.org" target="_blank" rel="noopener">loogle.lean-lang.org</a>: αναζήτηση με μοτίβο, π.χ. <code>|_ * _| = _</code>.</li>
+<li><a href="https://leanprover-community.github.io/mathlib4_docs/" target="_blank" rel="noopener">Τεκμηρίωση της Mathlib</a>: όλα τα θεωρήματα, ανά θέμα.</li>
+</ul>
+</section>
+<section id="s13"><h2>13. Ασκήσεις εξάσκησης</h2>
+<p>Δώδεκα ασκήσεις σε τέσσερις ομάδες, από τις πιο εύκολες προς τις πιο δύσκολες. Κάθε άσκηση είναι μια μικρή πρόταση:
+πρώτα τη διαβάζετε όπως θα τη γράφαμε στο βιβλίο και μετά όπως γράφεται στον Lean.</p>
+<div class="tip"><h4>📝 Πώς λύνω μια άσκηση</h4><ol>
+<li>Διαβάστε την <strong>εκφώνηση</strong> και σκεφτείτε πώς θα την αποδεικνύατε στο χαρτί.</li>
+<li>Πατήστε <strong>Άνοιξε την άσκηση στον Lean</strong>. Η λέξη <code>sorry</code> σημαίνει «εδώ λείπει η απόδειξη»: ο Lean τη σημειώνει με κίτρινη υπογράμμιση.</li>
+<li>Σβήστε το <code>sorry</code> και γράψτε στη θέση του τις τακτικές σας. Κάντε κλικ στη γραμμή για να δείτε στο δεξί παράθυρο τον στόχο (Ενότητα 4).</li>
+<li>Η άσκηση είναι <strong>λυμένη</strong> όταν δεν υπάρχει καμία κόκκινη υπογράμμιση και καμία προειδοποίηση <em>declaration uses 'sorry'</em>.</li>
+<li>Αν κολλήσετε, ανοίξτε την <strong>υπόδειξη</strong>· τη <strong>λύση</strong> μόνο για να συγκρίνετε.</li>
+</ol></div>
+<h3>Λογική</h3>
+<div class="example"><h4>Άσκηση 1</h4><div class="book"><strong>Εκφώνηση.</strong> Αν ισχύουν οι προτάσεις $P$ και $Q$, δείξτε ότι ισχύει η $Q$ <em>και</em> $P$.</div><p style="margin-top:10px"><strong>Στον Lean:</strong> <code>(hp : P) (hq : Q)</code> είναι οι υποθέσεις· μετά την άνω-κάτω τελεία ο στόχος <code>Q ∧ P</code>.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (P Q : Prop) (hp : P) (hq : Q) : Q ∧ P := by
+  sorry</code></pre></div><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9F%CE%B4%CE%B7%CE%B3%CF%8C%CF%82%20Lean%20%C2%B7%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%201.%20%CE%91%CE%BD%CF%84%CE%B9%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B7%CF%83%CE%B5%20%CF%84%CE%BF%20sorry%20%CE%BC%CE%B5%20%CF%84%CE%B7%20%CE%B4%CE%B9%CE%BA%CE%AE%20%CF%83%CE%BF%CF%85%20%CE%B1%CF%80%CF%8C%CE%B4%CE%B5%CE%B9%CE%BE%CE%B7.%0A%0Aimport%20Mathlib%0Aopen%20Filter%20Topology%20Matrix%0A%0Aexample%20%28P%20Q%20%3A%20Prop%29%20%28hp%20%3A%20P%29%20%28hq%20%3A%20Q%29%20%3A%20Q%20%E2%88%A7%20P%20%3A%3D%20by%0A%20%20sorry%0A" target="_blank" rel="noopener">Άνοιξε την άσκηση στον Lean</a><details><summary>💡 Υπόδειξη</summary><p>Ο στόχος είναι σύζευξη: <code>constructor</code>, ή κατευθείαν <code>exact ⟨…, …⟩</code>.</p></details><details><summary>✓ Λύση</summary><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (P Q : Prop) (hp : P) (hq : Q) : Q ∧ P := by
+  exact ⟨hq, hp⟩</code></pre></div><p><strong>Γιατί δουλεύει:</strong> Μια απόδειξη του «$Q$ και $P$» είναι το ζεύγος ⟨απόδειξη του $Q$, απόδειξη του $P$⟩.</p></details></div>
+<div class="example"><h4>Άσκηση 2</h4><div class="book"><strong>Εκφώνηση.</strong> Δείξτε ότι υπάρχει φυσικός αριθμός $n$ με $n\cdot n=49$.</div><p style="margin-top:10px"><strong>Στον Lean:</strong> <code>∃ n : ℕ, n * n = 49</code>: «υπάρχει $n\in\mathbb{N}$ με $n\cdot n=49$».</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : ∃ n : ℕ, n * n = 49 := by
+  sorry</code></pre></div><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9F%CE%B4%CE%B7%CE%B3%CF%8C%CF%82%20Lean%20%C2%B7%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%202.%20%CE%91%CE%BD%CF%84%CE%B9%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B7%CF%83%CE%B5%20%CF%84%CE%BF%20sorry%20%CE%BC%CE%B5%20%CF%84%CE%B7%20%CE%B4%CE%B9%CE%BA%CE%AE%20%CF%83%CE%BF%CF%85%20%CE%B1%CF%80%CF%8C%CE%B4%CE%B5%CE%B9%CE%BE%CE%B7.%0A%0Aimport%20Mathlib%0Aopen%20Filter%20Topology%20Matrix%0A%0Aexample%20%3A%20%E2%88%83%20n%20%3A%20%E2%84%95%2C%20n%20%2A%20n%20%3D%2049%20%3A%3D%20by%0A%20%20sorry%0A" target="_blank" rel="noopener">Άνοιξε την άσκηση στον Lean</a><details><summary>💡 Υπόδειξη</summary><p>Για στόχο «υπάρχει» δίνουμε τον αριθμό με <code>use</code>.</p></details><details><summary>✓ Λύση</summary><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : ∃ n : ℕ, n * n = 49 := by
+  use 7</code></pre></div><p><strong>Γιατί δουλεύει:</strong> Δίνουμε τον αριθμό που ζητείται· ο Lean ελέγχει μόνος του ότι $7\cdot7=49$.</p></details></div>
+<div class="example"><h4>Άσκηση 3</h4><div class="book"><strong>Εκφώνηση.</strong> Αν $x&lt;0$ ή $x&gt;0$, δείξτε ότι $x\neq0$.</div><p style="margin-top:10px"><strong>Στον Lean:</strong> <code>h : x &lt; 0 ∨ 0 &lt; x</code> είναι η υπόθεση «ή»· ο στόχος <code>x ≠ 0</code> σημαίνει «αν $x=0$, άτοπο».</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (x : ℝ) (h : x &lt; 0 ∨ 0 &lt; x) : x ≠ 0 := by
+  sorry</code></pre></div><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9F%CE%B4%CE%B7%CE%B3%CF%8C%CF%82%20Lean%20%C2%B7%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%203.%20%CE%91%CE%BD%CF%84%CE%B9%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B7%CF%83%CE%B5%20%CF%84%CE%BF%20sorry%20%CE%BC%CE%B5%20%CF%84%CE%B7%20%CE%B4%CE%B9%CE%BA%CE%AE%20%CF%83%CE%BF%CF%85%20%CE%B1%CF%80%CF%8C%CE%B4%CE%B5%CE%B9%CE%BE%CE%B7.%0A%0Aimport%20Mathlib%0Aopen%20Filter%20Topology%20Matrix%0A%0Aexample%20%28x%20%3A%20%E2%84%9D%29%20%28h%20%3A%20x%20%3C%200%20%E2%88%A8%200%20%3C%20x%29%20%3A%20x%20%E2%89%A0%200%20%3A%3D%20by%0A%20%20sorry%0A" target="_blank" rel="noopener">Άνοιξε την άσκηση στον Lean</a><details><summary>💡 Υπόδειξη</summary><p>Το <code>x ≠ 0</code> σημαίνει <code>x = 0 → False</code>: ξεκινήστε με <code>intro</code> και χωρίστε την υπόθεση με <code>rcases</code>.</p></details><details><summary>✓ Λύση</summary><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (x : ℝ) (h : x &lt; 0 ∨ 0 &lt; x) : x ≠ 0 := by
+  intro hx
+  rcases h with h1 | h2
+  · linarith
+  · linarith</code></pre></div><p><strong>Γιατί δουλεύει:</strong> Υποθέτουμε $x=0$ (<code>intro hx</code>) και εξετάζουμε τις δύο περιπτώσεις· σε καθεμία οι ανισότητες αντιφάσκουν με το $x=0$.</p></details></div>
+<h3>Άλγεβρα και ανισότητες</h3>
+<div class="example"><h4>Άσκηση 4</h4><div class="book"><strong>Εκφώνηση.</strong> Αν $3x-2=7$, δείξτε ότι $x=3$.</div><p style="margin-top:10px"><strong>Στον Lean:</strong> Η υπόθεση <code>h</code> είναι η εξίσωση· ο στόχος είναι η λύση της.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (x : ℝ) (h : 3 * x - 2 = 7) : x = 3 := by
+  sorry</code></pre></div><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9F%CE%B4%CE%B7%CE%B3%CF%8C%CF%82%20Lean%20%C2%B7%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%204.%20%CE%91%CE%BD%CF%84%CE%B9%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B7%CF%83%CE%B5%20%CF%84%CE%BF%20sorry%20%CE%BC%CE%B5%20%CF%84%CE%B7%20%CE%B4%CE%B9%CE%BA%CE%AE%20%CF%83%CE%BF%CF%85%20%CE%B1%CF%80%CF%8C%CE%B4%CE%B5%CE%B9%CE%BE%CE%B7.%0A%0Aimport%20Mathlib%0Aopen%20Filter%20Topology%20Matrix%0A%0Aexample%20%28x%20%3A%20%E2%84%9D%29%20%28h%20%3A%203%20%2A%20x%20-%202%20%3D%207%29%20%3A%20x%20%3D%203%20%3A%3D%20by%0A%20%20sorry%0A" target="_blank" rel="noopener">Άνοιξε την άσκηση στον Lean</a><details><summary>💡 Υπόδειξη</summary><p>Γραμμική εξίσωση: μία τακτική αρκεί.</p></details><details><summary>✓ Λύση</summary><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (x : ℝ) (h : 3 * x - 2 = 7) : x = 3 := by
+  linarith</code></pre></div><p><strong>Γιατί δουλεύει:</strong> Από $3x-2=7$ προκύπτει γραμμικά $x=3$, και αυτό ακριβώς κάνει η <code>linarith</code>.</p></details></div>
+<div class="example"><h4>Άσκηση 5</h4><div class="book"><strong>Εκφώνηση.</strong> Αποδείξτε την ταυτότητα $(a+b)(a-b)=a^2-b^2$ για κάθε $a,b\in\mathbb{R}$.</div><p style="margin-top:10px"><strong>Στον Lean:</strong> Δεν υπάρχουν υποθέσεις· ο στόχος είναι η ταυτότητα.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (a b : ℝ) : (a + b) * (a - b) = a ^ 2 - b ^ 2 := by
+  sorry</code></pre></div><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9F%CE%B4%CE%B7%CE%B3%CF%8C%CF%82%20Lean%20%C2%B7%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%205.%20%CE%91%CE%BD%CF%84%CE%B9%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B7%CF%83%CE%B5%20%CF%84%CE%BF%20sorry%20%CE%BC%CE%B5%20%CF%84%CE%B7%20%CE%B4%CE%B9%CE%BA%CE%AE%20%CF%83%CE%BF%CF%85%20%CE%B1%CF%80%CF%8C%CE%B4%CE%B5%CE%B9%CE%BE%CE%B7.%0A%0Aimport%20Mathlib%0Aopen%20Filter%20Topology%20Matrix%0A%0Aexample%20%28a%20b%20%3A%20%E2%84%9D%29%20%3A%20%28a%20%2B%20b%29%20%2A%20%28a%20-%20b%29%20%3D%20a%20%5E%202%20-%20b%20%5E%202%20%3A%3D%20by%0A%20%20sorry%0A" target="_blank" rel="noopener">Άνοιξε την άσκηση στον Lean</a><details><summary>💡 Υπόδειξη</summary><p>Αλγεβρική ταυτότητα.</p></details><details><summary>✓ Λύση</summary><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (a b : ℝ) : (a + b) * (a - b) = a ^ 2 - b ^ 2 := by
+  ring</code></pre></div><p><strong>Γιατί δουλεύει:</strong> Η <code>ring</code> αναπτύσσει και τα δύο μέλη και διαπιστώνει ότι είναι ίδια.</p></details></div>
+<div class="example"><h4>Άσκηση 6</h4><div class="book"><strong>Εκφώνηση.</strong> Αν $a\ge0$ και $b\ge0$, δείξτε ότι $a^2+ab\ge0$.</div><p style="margin-top:10px"><strong>Στον Lean:</strong> <code>ha : 0 ≤ a</code> και <code>hb : 0 ≤ b</code> είναι οι υποθέσεις.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a ^ 2 + a * b := by
+  sorry</code></pre></div><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9F%CE%B4%CE%B7%CE%B3%CF%8C%CF%82%20Lean%20%C2%B7%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%206.%20%CE%91%CE%BD%CF%84%CE%B9%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B7%CF%83%CE%B5%20%CF%84%CE%BF%20sorry%20%CE%BC%CE%B5%20%CF%84%CE%B7%20%CE%B4%CE%B9%CE%BA%CE%AE%20%CF%83%CE%BF%CF%85%20%CE%B1%CF%80%CF%8C%CE%B4%CE%B5%CE%B9%CE%BE%CE%B7.%0A%0Aimport%20Mathlib%0Aopen%20Filter%20Topology%20Matrix%0A%0Aexample%20%28a%20b%20%3A%20%E2%84%9D%29%20%28ha%20%3A%200%20%E2%89%A4%20a%29%20%28hb%20%3A%200%20%E2%89%A4%20b%29%20%3A%200%20%E2%89%A4%20a%20%5E%202%20%2B%20a%20%2A%20b%20%3A%3D%20by%0A%20%20sorry%0A" target="_blank" rel="noopener">Άνοιξε την άσκηση στον Lean</a><details><summary>💡 Υπόδειξη</summary><p>Η <code>linarith</code> δεν «βλέπει» γινόμενα· δώστε της τα <code>sq_nonneg a</code> και <code>mul_nonneg ha hb</code> μέσα σε αγκύλες.</p></details><details><summary>✓ Λύση</summary><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a ^ 2 + a * b := by
+  linarith [sq_nonneg a, mul_nonneg ha hb]</code></pre></div><p><strong>Γιατί δουλεύει:</strong> Ισχύουν $a^2\ge0$ (<code>sq_nonneg a</code>) και $ab\ge0$ (<code>mul_nonneg ha hb</code>)· το άθροισμά τους είναι $\ge0$, βήμα γραμμικό.</p></details></div>
+<h3>Πίνακες</h3>
+<div class="example"><h4>Άσκηση 7</h4><div class="book"><strong>Εκφώνηση.</strong> Δείξτε ότι $\det\begin{bmatrix}2&amp;1\\1&amp;3\end{bmatrix}=5$.</div><p style="margin-top:10px"><strong>Στον Lean:</strong> <code>!![(2 : ℝ), 1; 1, 3]</code> είναι ο πίνακας με γραμμές $(2,1)$ και $(1,3)$· το <code>.det</code> είναι η ορίζουσα.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : !![(2 : ℝ), 1; 1, 3].det = 5 := by
+  sorry</code></pre></div><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9F%CE%B4%CE%B7%CE%B3%CF%8C%CF%82%20Lean%20%C2%B7%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%207.%20%CE%91%CE%BD%CF%84%CE%B9%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B7%CF%83%CE%B5%20%CF%84%CE%BF%20sorry%20%CE%BC%CE%B5%20%CF%84%CE%B7%20%CE%B4%CE%B9%CE%BA%CE%AE%20%CF%83%CE%BF%CF%85%20%CE%B1%CF%80%CF%8C%CE%B4%CE%B5%CE%B9%CE%BE%CE%B7.%0A%0Aimport%20Mathlib%0Aopen%20Filter%20Topology%20Matrix%0A%0Aexample%20%3A%20%21%21%5B%282%20%3A%20%E2%84%9D%29%2C%201%3B%201%2C%203%5D.det%20%3D%205%20%3A%3D%20by%0A%20%20sorry%0A" target="_blank" rel="noopener">Άνοιξε την άσκηση στον Lean</a><details><summary>💡 Υπόδειξη</summary><p>Το θεώρημα <code>Matrix.det_fin_two_of</code> δίνει τον τύπο $ad-bc$.</p></details><details><summary>✓ Λύση</summary><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : !![(2 : ℝ), 1; 1, 3].det = 5 := by
+  rw [Matrix.det_fin_two_of]
+  norm_num</code></pre></div><p><strong>Γιατί δουλεύει:</strong> Ο τύπος $ad-bc$ δίνει $2\cdot3-1\cdot1$, και η <code>norm_num</code> το υπολογίζει: $5$.</p></details></div>
+<div class="example"><h4>Άσκηση 8</h4><div class="book"><strong>Εκφώνηση.</strong> Δείξτε ότι για κάθε πίνακα $A$ διάστασης $2\times2$ ισχύει $(A^T)^T=A$.</div><p style="margin-top:10px"><strong>Στον Lean:</strong> <code>Aᵀ</code> είναι ο ανάστροφος (χρειάζεται <code>open Matrix</code>, Ενότητα 8).</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (A : Matrix (Fin 2) (Fin 2) ℝ) : (Aᵀ)ᵀ = A := by
+  sorry</code></pre></div><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9F%CE%B4%CE%B7%CE%B3%CF%8C%CF%82%20Lean%20%C2%B7%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%208.%20%CE%91%CE%BD%CF%84%CE%B9%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B7%CF%83%CE%B5%20%CF%84%CE%BF%20sorry%20%CE%BC%CE%B5%20%CF%84%CE%B7%20%CE%B4%CE%B9%CE%BA%CE%AE%20%CF%83%CE%BF%CF%85%20%CE%B1%CF%80%CF%8C%CE%B4%CE%B5%CE%B9%CE%BE%CE%B7.%0A%0Aimport%20Mathlib%0Aopen%20Filter%20Topology%20Matrix%0A%0Aexample%20%28A%20%3A%20Matrix%20%28Fin%202%29%20%28Fin%202%29%20%E2%84%9D%29%20%3A%20%28A%E1%B5%80%29%E1%B5%80%20%3D%20A%20%3A%3D%20by%0A%20%20sorry%0A" target="_blank" rel="noopener">Άνοιξε την άσκηση στον Lean</a><details><summary>💡 Υπόδειξη</summary><p>Ψάξτε θεώρημα με <code>exact?</code>, ή μαντέψτε το όνομα: <code>Matrix.transpose_…</code>.</p></details><details><summary>✓ Λύση</summary><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (A : Matrix (Fin 2) (Fin 2) ℝ) : (Aᵀ)ᵀ = A := by
+  exact Matrix.transpose_transpose A</code></pre></div><p><strong>Γιατί δουλεύει:</strong> Η ιδιότητα υπάρχει ήδη στη Mathlib· το όνομά της βρίσκεται με <code>exact?</code> (Ενότητα 12).</p></details></div>
+<div class="example"><h4>Άσκηση 9</h4><div class="book"><strong>Εκφώνηση.</strong> Αν τα $\mathbf{x}$ και $\mathbf{y}$ είναι λύσεις του ομογενούς συστήματος $A\mathbf{x}=\mathbf{0}$, δείξτε ότι και η διαφορά τους $\mathbf{x}-\mathbf{y}$ είναι λύση.</div><p style="margin-top:10px"><strong>Στον Lean:</strong> <code>A *ᵥ x</code> είναι το γινόμενο $A\mathbf{x}$· οι υποθέσεις <code>hx</code>, <code>hy</code> λένε ότι $A\mathbf{x}=\mathbf{0}$ και $A\mathbf{y}=\mathbf{0}$.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (A : Matrix (Fin 3) (Fin 3) ℝ) (x y : Fin 3 → ℝ)
+    (hx : A *ᵥ x = 0) (hy : A *ᵥ y = 0) : A *ᵥ (x - y) = 0 := by
+  sorry</code></pre></div><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9F%CE%B4%CE%B7%CE%B3%CF%8C%CF%82%20Lean%20%C2%B7%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%209.%20%CE%91%CE%BD%CF%84%CE%B9%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B7%CF%83%CE%B5%20%CF%84%CE%BF%20sorry%20%CE%BC%CE%B5%20%CF%84%CE%B7%20%CE%B4%CE%B9%CE%BA%CE%AE%20%CF%83%CE%BF%CF%85%20%CE%B1%CF%80%CF%8C%CE%B4%CE%B5%CE%B9%CE%BE%CE%B7.%0A%0Aimport%20Mathlib%0Aopen%20Filter%20Topology%20Matrix%0A%0Aexample%20%28A%20%3A%20Matrix%20%28Fin%203%29%20%28Fin%203%29%20%E2%84%9D%29%20%28x%20y%20%3A%20Fin%203%20%E2%86%92%20%E2%84%9D%29%0A%20%20%20%20%28hx%20%3A%20A%20%2A%E1%B5%A5%20x%20%3D%200%29%20%28hy%20%3A%20A%20%2A%E1%B5%A5%20y%20%3D%200%29%20%3A%20A%20%2A%E1%B5%A5%20%28x%20-%20y%29%20%3D%200%20%3A%3D%20by%0A%20%20sorry%0A" target="_blank" rel="noopener">Άνοιξε την άσκηση στον Lean</a><details><summary>💡 Υπόδειξη</summary><p>Όπως το παράδειγμα της Ενότητας 8, με <code>Matrix.mulVec_sub</code> και <code>sub_zero</code>.</p></details><details><summary>✓ Λύση</summary><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (A : Matrix (Fin 3) (Fin 3) ℝ) (x y : Fin 3 → ℝ)
+    (hx : A *ᵥ x = 0) (hy : A *ᵥ y = 0) : A *ᵥ (x - y) = 0 := by
+  rw [Matrix.mulVec_sub, hx, hy, sub_zero]</code></pre></div><p><strong>Γιατί δουλεύει:</strong> $A(\mathbf{x}-\mathbf{y})=A\mathbf{x}-A\mathbf{y}=\mathbf{0}-\mathbf{0}=\mathbf{0}$: κάθε ισότητα της αλυσίδας είναι ένα όνομα μέσα στο <code>rw</code>.</p></details></div>
+<h3>Όρια και παράγωγοι</h3>
+<div class="example"><h4>Άσκηση 10</h4><div class="book"><strong>Εκφώνηση.</strong> Δείξτε ότι η σταθερή ακολουθία $a_n=5$ συγκλίνει στο $5$.</div><p style="margin-top:10px"><strong>Στον Lean:</strong> <code>fun _ : ℕ => (5 : ℝ)</code> είναι η ακολουθία με όλους τους όρους ίσους με $5$· <code>Tendsto … atTop (𝓝 5)</code> σημαίνει $\lim_{n\to\infty}a_n=5$ (Ενότητα 9).</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : Tendsto (fun _ : ℕ =&gt; (5 : ℝ)) atTop (𝓝 5) := by
+  sorry</code></pre></div><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9F%CE%B4%CE%B7%CE%B3%CF%8C%CF%82%20Lean%20%C2%B7%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%2010.%20%CE%91%CE%BD%CF%84%CE%B9%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B7%CF%83%CE%B5%20%CF%84%CE%BF%20sorry%20%CE%BC%CE%B5%20%CF%84%CE%B7%20%CE%B4%CE%B9%CE%BA%CE%AE%20%CF%83%CE%BF%CF%85%20%CE%B1%CF%80%CF%8C%CE%B4%CE%B5%CE%B9%CE%BE%CE%B7.%0A%0Aimport%20Mathlib%0Aopen%20Filter%20Topology%20Matrix%0A%0Aexample%20%3A%20Tendsto%20%28fun%20_%20%3A%20%E2%84%95%20%3D%3E%20%285%20%3A%20%E2%84%9D%29%29%20atTop%20%28%F0%9D%93%9D%205%29%20%3A%3D%20by%0A%20%20sorry%0A" target="_blank" rel="noopener">Άνοιξε την άσκηση στον Lean</a><details><summary>💡 Υπόδειξη</summary><p>Σταθερή ακολουθία: <code>tendsto_const_nhds</code>.</p></details><details><summary>✓ Λύση</summary><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example : Tendsto (fun _ : ℕ =&gt; (5 : ℝ)) atTop (𝓝 5) := by
+  exact tendsto_const_nhds</code></pre></div><p><strong>Γιατί δουλεύει:</strong> Είναι γνωστό θεώρημα της Mathlib για κάθε σταθερή ακολουθία.</p></details></div>
+<div class="example"><h4>Άσκηση 11</h4><div class="book"><strong>Εκφώνηση.</strong> Αν $a_n\to A$ και $b_n\to B$, δείξτε ότι $a_n b_n\to AB$.</div><p style="margin-top:10px"><strong>Στον Lean:</strong> <code>ha</code> και <code>hb</code> είναι τα δύο όρια· ο στόχος είναι το όριο του γινομένου.</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (a b : ℕ → ℝ) (A B : ℝ) (ha : Tendsto a atTop (𝓝 A))
+    (hb : Tendsto b atTop (𝓝 B)) : Tendsto (fun n =&gt; a n * b n) atTop (𝓝 (A * B)) := by
+  sorry</code></pre></div><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9F%CE%B4%CE%B7%CE%B3%CF%8C%CF%82%20Lean%20%C2%B7%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%2011.%20%CE%91%CE%BD%CF%84%CE%B9%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B7%CF%83%CE%B5%20%CF%84%CE%BF%20sorry%20%CE%BC%CE%B5%20%CF%84%CE%B7%20%CE%B4%CE%B9%CE%BA%CE%AE%20%CF%83%CE%BF%CF%85%20%CE%B1%CF%80%CF%8C%CE%B4%CE%B5%CE%B9%CE%BE%CE%B7.%0A%0Aimport%20Mathlib%0Aopen%20Filter%20Topology%20Matrix%0A%0Aexample%20%28a%20b%20%3A%20%E2%84%95%20%E2%86%92%20%E2%84%9D%29%20%28A%20B%20%3A%20%E2%84%9D%29%20%28ha%20%3A%20Tendsto%20a%20atTop%20%28%F0%9D%93%9D%20A%29%29%0A%20%20%20%20%28hb%20%3A%20Tendsto%20b%20atTop%20%28%F0%9D%93%9D%20B%29%29%20%3A%20Tendsto%20%28fun%20n%20%3D%3E%20a%20n%20%2A%20b%20n%29%20atTop%20%28%F0%9D%93%9D%20%28A%20%2A%20B%29%29%20%3A%3D%20by%0A%20%20sorry%0A" target="_blank" rel="noopener">Άνοιξε την άσκηση στον Lean</a><details><summary>💡 Υπόδειξη</summary><p>Όριο γινομένου: όπως το <code>ha.add hb</code> για το άθροισμα.</p></details><details><summary>✓ Λύση</summary><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (a b : ℕ → ℝ) (A B : ℝ) (ha : Tendsto a atTop (𝓝 A))
+    (hb : Tendsto b atTop (𝓝 B)) : Tendsto (fun n =&gt; a n * b n) atTop (𝓝 (A * B)) := by
+  exact ha.mul hb</code></pre></div><p><strong>Γιατί δουλεύει:</strong> Όπως το <code>ha.add hb</code> δίνει το όριο αθροίσματος, το <code>ha.mul hb</code> δίνει το όριο γινομένου (Ενότητα 9).</p></details></div>
+<div class="example"><h4>Άσκηση 12</h4><div class="book"><strong>Εκφώνηση.</strong> Αν $f'(x_0)=c$ και $g'(x_0)=d$, δείξτε ότι $(f+g)'(x_0)=c+d$.</div><p style="margin-top:10px"><strong>Στον Lean:</strong> <code>HasDerivAt f c x₀</code> σημαίνει $f'(x_0)=c$ (Ενότητα 9).</p><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (f g : ℝ → ℝ) (x₀ c d : ℝ) (hf : HasDerivAt f c x₀) (hg : HasDerivAt g d x₀) :
+    HasDerivAt (fun x =&gt; f x + g x) (c + d) x₀ := by
+  sorry</code></pre></div><a class="btn" href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9F%CE%B4%CE%B7%CE%B3%CF%8C%CF%82%20Lean%20%C2%B7%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%2012.%20%CE%91%CE%BD%CF%84%CE%B9%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B7%CF%83%CE%B5%20%CF%84%CE%BF%20sorry%20%CE%BC%CE%B5%20%CF%84%CE%B7%20%CE%B4%CE%B9%CE%BA%CE%AE%20%CF%83%CE%BF%CF%85%20%CE%B1%CF%80%CF%8C%CE%B4%CE%B5%CE%B9%CE%BE%CE%B7.%0A%0Aimport%20Mathlib%0Aopen%20Filter%20Topology%20Matrix%0A%0Aexample%20%28f%20g%20%3A%20%E2%84%9D%20%E2%86%92%20%E2%84%9D%29%20%28x%E2%82%80%20c%20d%20%3A%20%E2%84%9D%29%20%28hf%20%3A%20HasDerivAt%20f%20c%20x%E2%82%80%29%20%28hg%20%3A%20HasDerivAt%20g%20d%20x%E2%82%80%29%20%3A%0A%20%20%20%20HasDerivAt%20%28fun%20x%20%3D%3E%20f%20x%20%2B%20g%20x%29%20%28c%20%2B%20d%29%20x%E2%82%80%20%3A%3D%20by%0A%20%20sorry%0A" target="_blank" rel="noopener">Άνοιξε την άσκηση στον Lean</a><details><summary>💡 Υπόδειξη</summary><p>Παράγωγος αθροίσματος: <code>hf.add hg</code>.</p></details><details><summary>✓ Λύση</summary><div class="code-card"><div class="code-top"><span>Lean 4</span><button class="copy" onclick="cp(this)">📋 Αντιγραφή</button></div><pre><code class="language-none">example (f g : ℝ → ℝ) (x₀ c d : ℝ) (hf : HasDerivAt f c x₀) (hg : HasDerivAt g d x₀) :
+    HasDerivAt (fun x =&gt; f x + g x) (c + d) x₀ := by
+  exact hf.add hg</code></pre></div><p><strong>Γιατί δουλεύει:</strong> Ο κανόνας παραγώγισης αθροίσματος υπάρχει έτοιμος: <code>hf.add hg</code>.</p></details></div>
+<p>Μπορείτε επίσης να ανοίξετε <a href="https://live.lean-lang.org/#code=--%20%CE%A3%CF%85%CE%BD%CE%BF%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CF%8C%20%CF%88%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CF%8C%20%CF%85%CE%BB%CE%B9%CE%BA%CF%8C%20%CF%84%CE%BF%CF%85%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%BF%CF%85%3A%20%CE%9C%CE%B1%CF%84%CE%B6%CE%AC%CE%BA%CE%BF%CF%82%2C%20%CE%9D.%20%282026%29.%0A--%20%CE%A3%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%93%CF%81%CE%B1%CE%BC%CE%BC%CE%B9%CE%BA%CE%AE%CF%82%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%CF%82%2C%20%CE%94%CE%B9%CE%B1%CF%86%CE%BF%CF%81%CE%B9%CE%BA%CE%BF%CF%8D%20%26%20%CE%9F%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%89%CF%84%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%9B%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%BF%CF%8D.%20NewTech%20Publications.%0A--%20%CE%9F%CE%B4%CE%B7%CE%B3%CF%8C%CF%82%20Lean%20%C2%B7%20%CE%91%CF%83%CE%BA%CE%AE%CF%83%CE%B5%CE%B9%CF%82%20%CE%B5%CE%BE%CE%AC%CF%83%CE%BA%CE%B7%CF%83%CE%B7%CF%82.%20%CE%91%CE%BD%CF%84%CE%B9%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B7%CF%83%CE%B5%20%CE%BA%CE%AC%CE%B8%CE%B5%20sorry%20%CE%BC%CE%B5%20%CF%84%CE%B1%20%CE%B4%CE%B9%CE%BA%CE%AC%20%CF%83%CE%BF%CF%85%20%CE%B2%CE%AE%CE%BC%CE%B1%CF%84%CE%B1.%0A%0Aimport%20Mathlib%0Aopen%20Filter%20Topology%20Matrix%0A%0A--%20%3D%3D%3D%3D%3D%20%CE%9B%CE%BF%CE%B3%CE%B9%CE%BA%CE%AE%20%3D%3D%3D%3D%3D%0A%0A--%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%201%0Aexample%20%28P%20Q%20%3A%20Prop%29%20%28hp%20%3A%20P%29%20%28hq%20%3A%20Q%29%20%3A%20Q%20%E2%88%A7%20P%20%3A%3D%20by%0A%20%20sorry%0A%0A--%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%202%0Aexample%20%3A%20%E2%88%83%20n%20%3A%20%E2%84%95%2C%20n%20%2A%20n%20%3D%2049%20%3A%3D%20by%0A%20%20sorry%0A%0A--%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%203%0Aexample%20%28x%20%3A%20%E2%84%9D%29%20%28h%20%3A%20x%20%3C%200%20%E2%88%A8%200%20%3C%20x%29%20%3A%20x%20%E2%89%A0%200%20%3A%3D%20by%0A%20%20sorry%0A%0A--%20%3D%3D%3D%3D%3D%20%CE%86%CE%BB%CE%B3%CE%B5%CE%B2%CF%81%CE%B1%20%CE%BA%CE%B1%CE%B9%20%CE%B1%CE%BD%CE%B9%CF%83%CF%8C%CF%84%CE%B7%CF%84%CE%B5%CF%82%20%3D%3D%3D%3D%3D%0A%0A--%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%204%0Aexample%20%28x%20%3A%20%E2%84%9D%29%20%28h%20%3A%203%20%2A%20x%20-%202%20%3D%207%29%20%3A%20x%20%3D%203%20%3A%3D%20by%0A%20%20sorry%0A%0A--%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%205%0Aexample%20%28a%20b%20%3A%20%E2%84%9D%29%20%3A%20%28a%20%2B%20b%29%20%2A%20%28a%20-%20b%29%20%3D%20a%20%5E%202%20-%20b%20%5E%202%20%3A%3D%20by%0A%20%20sorry%0A%0A--%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%206%0Aexample%20%28a%20b%20%3A%20%E2%84%9D%29%20%28ha%20%3A%200%20%E2%89%A4%20a%29%20%28hb%20%3A%200%20%E2%89%A4%20b%29%20%3A%200%20%E2%89%A4%20a%20%5E%202%20%2B%20a%20%2A%20b%20%3A%3D%20by%0A%20%20sorry%0A%0A--%20%3D%3D%3D%3D%3D%20%CE%A0%CE%AF%CE%BD%CE%B1%CE%BA%CE%B5%CF%82%20%3D%3D%3D%3D%3D%0A%0A--%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%207%0Aexample%20%3A%20%21%21%5B%282%20%3A%20%E2%84%9D%29%2C%201%3B%201%2C%203%5D.det%20%3D%205%20%3A%3D%20by%0A%20%20sorry%0A%0A--%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%208%0Aexample%20%28A%20%3A%20Matrix%20%28Fin%202%29%20%28Fin%202%29%20%E2%84%9D%29%20%3A%20%28A%E1%B5%80%29%E1%B5%80%20%3D%20A%20%3A%3D%20by%0A%20%20sorry%0A%0A--%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%209%0Aexample%20%28A%20%3A%20Matrix%20%28Fin%203%29%20%28Fin%203%29%20%E2%84%9D%29%20%28x%20y%20%3A%20Fin%203%20%E2%86%92%20%E2%84%9D%29%0A%20%20%20%20%28hx%20%3A%20A%20%2A%E1%B5%A5%20x%20%3D%200%29%20%28hy%20%3A%20A%20%2A%E1%B5%A5%20y%20%3D%200%29%20%3A%20A%20%2A%E1%B5%A5%20%28x%20-%20y%29%20%3D%200%20%3A%3D%20by%0A%20%20sorry%0A%0A--%20%3D%3D%3D%3D%3D%20%CE%8C%CF%81%CE%B9%CE%B1%20%CE%BA%CE%B1%CE%B9%20%CF%80%CE%B1%CF%81%CE%AC%CE%B3%CF%89%CE%B3%CE%BF%CE%B9%20%3D%3D%3D%3D%3D%0A%0A--%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%2010%0Aexample%20%3A%20Tendsto%20%28fun%20_%20%3A%20%E2%84%95%20%3D%3E%20%285%20%3A%20%E2%84%9D%29%29%20atTop%20%28%F0%9D%93%9D%205%29%20%3A%3D%20by%0A%20%20sorry%0A%0A--%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%2011%0Aexample%20%28a%20b%20%3A%20%E2%84%95%20%E2%86%92%20%E2%84%9D%29%20%28A%20B%20%3A%20%E2%84%9D%29%20%28ha%20%3A%20Tendsto%20a%20atTop%20%28%F0%9D%93%9D%20A%29%29%0A%20%20%20%20%28hb%20%3A%20Tendsto%20b%20atTop%20%28%F0%9D%93%9D%20B%29%29%20%3A%20Tendsto%20%28fun%20n%20%3D%3E%20a%20n%20%2A%20b%20n%29%20atTop%20%28%F0%9D%93%9D%20%28A%20%2A%20B%29%29%20%3A%3D%20by%0A%20%20sorry%0A%0A--%20%CE%86%CF%83%CE%BA%CE%B7%CF%83%CE%B7%2012%0Aexample%20%28f%20g%20%3A%20%E2%84%9D%20%E2%86%92%20%E2%84%9D%29%20%28x%E2%82%80%20c%20d%20%3A%20%E2%84%9D%29%20%28hf%20%3A%20HasDerivAt%20f%20c%20x%E2%82%80%29%20%28hg%20%3A%20HasDerivAt%20g%20d%20x%E2%82%80%29%20%3A%0A%20%20%20%20HasDerivAt%20%28fun%20x%20%3D%3E%20f%20x%20%2B%20g%20x%29%20%28c%20%2B%20d%29%20x%E2%82%80%20%3A%3D%20by%0A%20%20sorry%0A%0A" target="_blank" rel="noopener">και τις 12 ασκήσεις μαζί σε ένα αρχείο</a>.</p>
+<p>Στη συνέχεια, δοκιμάστε την άσκηση που υπάρχει σε κάθε σελίδα απόδειξης του βιβλίου: εκεί ένα βήμα μιας πραγματικής απόδειξης έχει αντικατασταθεί από <code>sorry</code>.</p></section>
+<section id="s14"><h2>14. Συχνά μηνύματα λάθους</h2>
+<table class="cheat"><thead><tr><th>Μήνυμα</th><th>Τι σημαίνει</th><th>Τι κάνω</th></tr></thead><tbody>
+<tr><td><code>declaration uses 'sorry'</code></td><td>Προειδοποίηση: κάπου λείπει απόδειξη.</td><td>Αντικαταστήστε το <code>sorry</code>.</td></tr>
+<tr><td><code>unsolved goals</code></td><td>Η απόδειξη τελείωσε αλλά έμειναν στόχοι.</td><td>Δείτε στο Infoview τι μένει και προσθέστε βήματα.</td></tr>
+<tr><td><code>linarith failed</code></td><td>Ο στόχος δεν προκύπτει <em>γραμμικά</em> από τις υποθέσεις.</td><td>Προσθέστε με <code>have</code> το ενδιάμεσο βήμα (π.χ. ένα γινόμενο ή τετράγωνο που η <code>linarith</code> δεν βλέπει).</td></tr>
+<tr><td><code>did not find instance of the pattern</code></td><td>Η <code>rw</code> δεν βρήκε στον στόχο το αριστερό μέλος της ισότητας.</td><td>Ελέγξτε τον στόχο· ίσως χρειάζεται <code>← h</code> ή άλλη μορφή.</td></tr>
+<tr><td><code>unknown identifier</code></td><td>Άγνωστο όνομα θεωρήματος ή μεταβλητής.</td><td>Ελέγξτε την ορθογραφία· αναζητήστε το όνομα στο leansearch.net.</td></tr>
+<tr><td><code>type mismatch</code></td><td>Ο όρος που δώσατε αποδεικνύει κάτι διαφορετικό από τον στόχο.</td><td>Συγκρίνετε το «has type» με το «expected type» στο μήνυμα.</td></tr>
+<tr><td><code>elaboration function for … has not been implemented</code></td><td>Χρησιμοποιήθηκε συμβολισμός που δεν έχει «ανοίξει».</td><td>Συνήθως λείπει το <code>open Matrix</code> (για <code>*ᵥ</code>, <code>ᵀ</code>) ή το <code>open Filter Topology</code> (για <code>𝓝</code>, <code>atTop</code>).</td></tr>
+</tbody></table>
+<div class="tip"><h4>💡 Για περισσότερα</h4><ul>
+<li><a href="https://adam.math.hhu.de" target="_blank" rel="noopener">Natural Number Game</a>: παιχνίδι στον browser, ο κλασικός τρόπος να μάθει κανείς Lean.</li>
+<li><a href="https://leanprover-community.github.io/mathematics_in_lean/" target="_blank" rel="noopener">Mathematics in Lean</a>: το βασικό εγχειρίδιο της κοινότητας της Mathlib.</li>
+</ul></div>
+</section>
+</div>
+<footer class="tex2jax_ignore"><small>Συνοδευτικό ψηφιακό υλικό του βιβλίου: Ματζάκος, Ν. (2026). <em>Στοιχεία Γραμμικής Άλγεβρας, Διαφορικού &amp; Ολοκληρωτικού Λογισμού</em>. NewTech Publications.</small><br><a href="https://nikmatz.github.io/ELADIC_GR/" style="color:#aaa">ELADIC_GR</a></footer>
+<script>
+function cp(btn){const code=btn.closest('.code-card').querySelector('code').innerText;
+ navigator.clipboard.writeText(code).then(()=>{btn.textContent='✓ Αντιγράφηκε';setTimeout(()=>btn.textContent='📋 Αντιγραφή',1500);});}
+</script>
+<script>
+(function(){
+  const secs=[...document.querySelectorAll('.container > section[id]')];
+  const links=[...document.querySelectorAll('.toc ol a')];
+  let all=false;
+  secs.forEach((sec,i)=>{
+    const nav=document.createElement('div'); nav.className='secnav';
+    const prev=secs[i-1], next=secs[i+1];
+    const t=x=>x.querySelector('h2').textContent;
+    nav.innerHTML=(prev?'<a href="#'+prev.id+'">‹ '+t(prev)+'</a>':'<a class="dis">‹</a>')
+      +'<a class="mid" href="#top-toc">Περιεχόμενα</a>'
+      +(next?'<a href="#'+next.id+'">'+t(next)+' ›</a>':'<a class="dis">›</a>');
+    sec.appendChild(nav);
+  });
+  document.querySelector('.toc').id='top-toc';
+  function show(id, scroll){
+    let sec=document.getElementById(id), target=sec;
+    if(sec && !secs.includes(sec)) sec=sec.closest('section[id]');   // υποενότητα, π.χ. s10b
+    if(!sec || !secs.includes(sec)) sec=secs[0];
+    all=false;
+    secs.forEach(x=>x.classList.toggle('hidden', x!==sec));
+    links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+sec.id));
+    if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([sec]).catch(()=>{});
+    if(scroll) (target && target!==sec ? target : document.getElementById('top-toc')).scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function route(scroll){
+    const h=location.hash.slice(1);
+    if(h==='top-toc') { document.getElementById('top-toc').scrollIntoView({behavior:'smooth'}); return; }
+    show(h, scroll);
+  }
+  document.getElementById('showall').addEventListener('click',()=>{
+    all=true; secs.forEach(x=>x.classList.remove('hidden')); links.forEach(a=>a.classList.remove('active'));
+    if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().catch(()=>{});
+  });
+  window.addEventListener('hashchange',()=>{ if(!all || location.hash==='#top-toc') route(true); });
+  route(!!location.hash);
+})();
+</script>
+</body></html>
